@@ -5,634 +5,71 @@
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="theme-color" content="#080808">
 <title>LEA PARFUM | اكتشف عطرك</title>
-
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Amiri:wght@400;700&family=Cairo:wght@400;600;700;800&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
-
 <style>
-:root{
- --gold:#c6a66a;
- --light:#ead6a5;
- --bg:#080808;
- --panel:#17140f;
- --muted:#c5b9a5;
-}
-*{box-sizing:border-box}
-body{
- margin:0;
- background:radial-gradient(ellipse at top,#302515,#080808 60%);
- color:white;
- font-family:Cairo,sans-serif;
- min-height:100vh;
-}
-button,input,select,textarea{font-family:inherit}
-button{cursor:pointer}
-.topbar{
- padding:14px 5%;
- display:flex;
- justify-content:space-between;
- align-items:center;
- gap:15px;
- border-bottom:1px solid #8b704344;
-}
-.brand-area{display:flex;align-items:center;gap:12px}
-.ea-logo{
- width:57px;height:57px;flex-shrink:0;
- border-radius:50%;
- border:2px solid var(--gold);
- background:radial-gradient(circle,#382a15,#090806 75%);
- display:flex;align-items:center;justify-content:center;
- color:var(--light);font-family:Georgia,serif;
- font-size:26px;font-weight:bold;
- box-shadow:0 0 15px #c6a66a33,inset 0 0 10px #c6a66a22;
-}
-.brand{font-size:20px;letter-spacing:2px;color:var(--light);font-weight:bold}
-.brand span{color:var(--gold)}
-.tagline{color:var(--gold);font-size:12px}
-main{max-width:1000px;margin:auto;padding:25px 16px 60px}
-.hero{text-align:center;padding:65px 12px 35px}
-h1{
- font:700 clamp(42px,8vw,75px) Amiri,serif;
- color:var(--light);line-height:1.4;
-}
-h1 span{color:white}
-.hero p,.intro{color:var(--muted);line-height:2}
-.primary,.secondary{
- padding:13px 25px;border-radius:8px;
- font-weight:bold;border:1px solid var(--gold);
-}
-.primary{background:linear-gradient(120deg,#a98545,#eddbac);color:#15110a}
-.secondary{background:transparent;color:var(--light)}
-.hidden{display:none!important}
-.section-title{text-align:center;font:700 34px Amiri,serif;color:var(--light)}
-.categories,.options,.grid{display:grid;grid-template-columns:repeat(2,1fr);gap:12px}
-.category,.option,.match,.quiz,.results,.catalog{
- background:linear-gradient(145deg,#211b11,#100e0b);
- border:1px solid #94764277;border-radius:12px;
- padding:18px;color:white;
-}
-.category{font-size:17px;font-weight:bold;color:var(--light)}
-.category span{display:block;font-size:28px;margin-bottom:8px}
-.quiz,.results,.catalog{margin-top:20px;padding:23px}
-.quiz-head{display:flex;justify-content:space-between;color:var(--light);margin-bottom:25px}
-.progress{height:5px;background:#333;width:45%;border-radius:10px;overflow:hidden}
-.progress i{display:block;height:100%;background:var(--gold);width:0}
-.question-title{font-size:22px;color:var(--light);margin-bottom:20px}
-.option{font-size:15px}
-.option.selected{border-color:var(--gold);background:#594426}
-.nav{display:flex;gap:12px;margin-top:25px}
-.nav button{flex:1}
-.match h3{font:700 25px Amiri,serif;color:var(--light);margin:0}
-.english{direction:ltr;text-align:right;color:#b9a783;font-size:12px}
-.match p{line-height:2;color:#d4c8b5}
-.pill{
- display:inline-block;font-size:11px;padding:5px 10px;
- border:1px solid #947642;border-radius:30px;
- color:var(--light);margin:3px;
-}
-.details-box{margin-top:12px;padding:12px;background:#0e0c09;border-radius:8px;line-height:2;color:#d4c8b5}
-.tools{display:flex;gap:10px;margin:15px 0}
-.tools input,.tools select{
- min-width:0;flex:1;background:#100e0b;
- border:1px solid #80673b;color:white;padding:12px;border-radius:7px;
-}
-footer{
- text-align:center;
- border-top:1px solid #8b704344;
- padding:25px 16px;
- color:var(--gold);
-}
-footer small{display:block;color:#9b8b71}
-.social-buttons{
- display:flex;justify-content:center;align-items:center;
- gap:12px;margin:22px auto;flex-wrap:wrap;
-}
-.social-btn{
- display:inline-flex;align-items:center;justify-content:center;
- gap:9px;padding:11px 20px;border:1px solid var(--gold);
- border-radius:30px;background:linear-gradient(145deg,#211b11,#100e0b);
- color:var(--light);text-decoration:none;font-size:14px;font-weight:bold;
- transition:.25s;
-}
-.social-btn:hover{background:linear-gradient(120deg,#a98545,#eddbac);color:#100e0b;transform:translateY(-2px)}
-.social-btn i{font-size:19px}
-.order-btn{
- display:block;width:100%;margin-top:15px;
- padding:12px;border:1px solid var(--gold);
- border-radius:8px;
- background:linear-gradient(120deg,#a98545,#eddbac);
- color:#15110a;font-weight:800;font-size:15px;
-}
-.order-btn:hover{filter:brightness(1.12)}
-.whatsapp-note{text-align:center;color:#b8a783;font-size:12px;margin-top:12px}
-.order-overlay{
- position:fixed;inset:0;z-index:1000;
- background:#000d;display:flex;
- align-items:center;justify-content:center;
- padding:14px;overflow-y:auto;
-}
-.order-modal{
- width:100%;max-width:480px;
- max-height:94vh;overflow-y:auto;
- background:linear-gradient(145deg,#211b11,#090806);
- border:1px solid var(--gold);
- border-radius:16px;padding:22px;
- box-shadow:0 0 40px #000;
-}
-.order-head{
- display:flex;justify-content:space-between;
- align-items:center;margin-bottom:15px;
-}
-.order-head h2{color:var(--light);font:700 29px Amiri;margin:0}
-.close-order{
- background:none;border:1px solid #8b7043;
- color:var(--light);border-radius:50%;
- width:35px;height:35px;font-size:18px;
-}
-.selected-product{
- padding:14px;border:1px solid #80673b;
- border-radius:9px;background:#0c0a08;
- margin-bottom:16px;line-height:2;
-}
-.selected-product strong{color:var(--light)}
-.order-modal label{
- display:block;color:var(--light);
- font-size:13px;margin:12px 0 6px;
-}
-.order-modal input,.order-modal textarea,.order-modal select{
- display:block;width:100%;padding:12px;
- background:#100e0b;color:white;
- border:1px solid #80673b;border-radius:8px;
- outline:none;font-size:14px;
-}
-.order-modal input:focus,.order-modal textarea:focus{border-color:var(--gold)}
-.order-modal textarea{resize:vertical;min-height:75px}
-.send-order{
- width:100%;margin-top:20px;padding:14px;
- background:#218c4b;color:white;border:0;
- border-radius:9px;font-size:16px;font-weight:bold;
-}
-.send-order i{margin-left:7px}
-.order-disclaimer{font-size:11px;color:#a99a7c;text-align:center;line-height:2}
-
-/* FOUNDER SIGNATURE */
-.founder{
- margin:25px auto 0;
- padding-top:20px;
- border-top:1px solid #c6a66a44;
- text-align:center;
-}
-.founder-label{
- color:#b9a783;
- font-size:12px;
-}
-.founder-name{
- font-family:Amiri,serif;
- font-size:25px;
- font-weight:bold;
- color:var(--light);
- margin-top:5px;
- text-shadow:0 0 12px #c6a66a33;
-}
-@media(max-width:600px){
- .categories,.options,.grid{grid-template-columns:1fr}
- .hero{padding-top:35px}
- .tools{flex-direction:column}
- .brand{font-size:16px}
- .ea-logo{width:50px;height:50px;font-size:23px}
- .tagline{font-size:10px}
-}
+:root{--gold:#c6a66a;--light:#ead6a5;--bg:#080808;--panel:#17140f;--muted:#c5b9a5}
+*{box-sizing:border-box}body{margin:0;background:radial-gradient(ellipse at top,#302515,#080808 60%);color:white;font-family:Cairo,sans-serif;min-height:100vh}
+button,input,select,textarea{font-family:inherit}button{cursor:pointer}.topbar{padding:14px 5%;display:flex;justify-content:space-between;align-items:center;gap:15px;border-bottom:1px solid #8b704344}
+.brand-area{display:flex;align-items:center;gap:12px}.ea-logo{width:57px;height:57px;flex-shrink:0;border-radius:50%;border:2px solid var(--gold);background:radial-gradient(circle,#382a15,#090806 75%);display:flex;align-items:center;justify-content:center;color:var(--light);font-family:Georgia,serif;font-size:26px;font-weight:bold;box-shadow:0 0 15px #c6a66a33,inset 0 0 10px #c6a66a22}
+.brand{font-size:20px;letter-spacing:2px;color:var(--light);font-weight:bold}.brand span{color:var(--gold)}.tagline{color:var(--gold);font-size:12px}main{max-width:1000px;margin:auto;padding:25px 16px 60px}.hero{text-align:center;padding:65px 12px 35px}
+h1{font:700 clamp(42px,8vw,75px) Amiri,serif;color:var(--light);line-height:1.4}h1 span{color:white}.hero p,.intro{color:var(--muted);line-height:2}
+.primary,.secondary{padding:13px 25px;border-radius:8px;font-weight:bold;border:1px solid var(--gold)}.primary{background:linear-gradient(120deg,#a98545,#eddbac);color:#15110a}.secondary{background:transparent;color:var(--light)}.hidden{display:none!important}.section-title{text-align:center;font:700 34px Amiri,serif;color:var(--light)}
+.categories,.options,.grid{display:grid;grid-template-columns:repeat(2,1fr);gap:12px}.category,.option,.match,.quiz,.results,.catalog{background:linear-gradient(145deg,#211b11,#100e0b);border:1px solid #94764277;border-radius:12px;padding:18px;color:white}.category{font-size:17px;font-weight:bold;color:var(--light)}.category span{display:block;font-size:28px;margin-bottom:8px}.quiz,.results,.catalog{margin-top:20px;padding:23px}
+.quiz-head{display:flex;justify-content:space-between;color:var(--light);margin-bottom:25px}.progress{height:5px;background:#333;width:45%;border-radius:10px;overflow:hidden}.progress i{display:block;height:100%;background:var(--gold);width:0}.question-title{font-size:22px;color:var(--light);margin-bottom:20px}.option{font-size:15px}.option.selected{border-color:var(--gold);background:#594426}
+.nav{display:flex;gap:12px;margin-top:25px}.nav button{flex:1}.match h3{font:700 25px Amiri,serif;color:var(--light);margin:0}.english{direction:ltr;text-align:right;color:#b9a783;font-size:12px}.match p{line-height:2;color:#d4c8b5}.pill{display:inline-block;font-size:11px;padding:5px 10px;border:1px solid #947642;border-radius:30px;color:var(--light);margin:3px}.details-box{margin-top:12px;padding:12px;background:#0e0c09;border-radius:8px;line-height:2;color:#d4c8b5}
+.tools{display:flex;gap:10px;margin:15px 0}.tools input,.tools select{min-width:0;flex:1;background:#100e0b;border:1px solid #80673b;color:white;padding:12px;border-radius:7px}
+.product-image{display:block;width:100%;height:230px;object-fit:contain;background:radial-gradient(ellipse,#21190e,#090806 72%);border:1px solid #94764277;border-radius:9px;margin-bottom:13px;padding:8px}.product-image.mira-image{object-fit:contain}
+footer{text-align:center;border-top:1px solid #8b704344;padding:25px 16px;color:var(--gold)}footer small{display:block;color:#9b8b71}.social-buttons{display:flex;justify-content:center;align-items:center;gap:12px;margin:22px auto;flex-wrap:wrap}.social-btn{display:inline-flex;align-items:center;justify-content:center;gap:9px;padding:11px 20px;border:1px solid var(--gold);border-radius:30px;background:linear-gradient(145deg,#211b11,#100e0b);color:var(--light);text-decoration:none;font-size:14px;font-weight:bold;transition:.25s}.social-btn:hover{background:linear-gradient(120deg,#a98545,#eddbac);color:#100e0b;transform:translateY(-2px)}.social-btn i{font-size:19px}
+.order-btn{display:block;width:100%;margin-top:15px;padding:12px;border:1px solid var(--gold);border-radius:8px;background:linear-gradient(120deg,#a98545,#eddbac);color:#15110a;font-weight:800;font-size:15px}.order-btn:hover{filter:brightness(1.12)}.whatsapp-note{text-align:center;color:#b8a783;font-size:12px;margin-top:12px}
+.order-overlay{position:fixed;inset:0;z-index:1000;background:#000d;display:flex;align-items:center;justify-content:center;padding:14px;overflow-y:auto}.order-modal{width:100%;max-width:480px;max-height:94vh;overflow-y:auto;background:linear-gradient(145deg,#211b11,#090806);border:1px solid var(--gold);border-radius:16px;padding:22px;box-shadow:0 0 40px #000}.order-head{display:flex;justify-content:space-between;align-items:center;margin-bottom:15px}.order-head h2{color:var(--light);font:700 29px Amiri;margin:0}.close-order{background:none;border:1px solid #8b7043;color:var(--light);border-radius:50%;width:35px;height:35px;font-size:18px}.selected-product{padding:14px;border:1px solid #80673b;border-radius:9px;background:#0c0a08;margin-bottom:16px;line-height:2}.selected-product strong{color:var(--light)}.order-modal label{display:block;color:var(--light);font-size:13px;margin:12px 0 6px}.order-modal input,.order-modal textarea,.order-modal select{display:block;width:100%;padding:12px;background:#100e0b;color:white;border:1px solid #80673b;border-radius:8px;outline:none;font-size:14px}.order-modal input:focus,.order-modal textarea:focus{border-color:var(--gold)}.order-modal textarea{resize:vertical;min-height:75px}.send-order{width:100%;margin-top:20px;padding:14px;background:#218c4b;color:white;border:0;border-radius:9px;font-size:16px;font-weight:bold}.send-order i{margin-left:7px}.order-disclaimer{font-size:11px;color:#a99a7c;text-align:center;line-height:2}
+.founder{margin:25px auto 0;padding-top:20px;border-top:1px solid #c6a66a44;text-align:center}.founder-label{color:#b9a783;font-size:12px}.founder-name{font-family:Amiri,serif;font-size:25px;font-weight:bold;color:var(--light);margin-top:5px;text-shadow:0 0 12px #c6a66a33}
+@media(max-width:600px){.categories,.options,.grid{grid-template-columns:1fr}.hero{padding-top:35px}.tools{flex-direction:column}.brand{font-size:16px}.ea-logo{width:50px;height:50px;font-size:23px}.tagline{font-size:10px}}
 </style>
 </head>
-
 <body>
-
-<header class="topbar">
- <div class="brand-area">
-  <div class="ea-logo">EA</div>
-  <div class="brand">LEA <span>PARFUM</span></div>
- </div>
- <div class="tagline">عالم من الروائح الفاخرة</div>
-</header>
-
-<div class="social-buttons">
- <a class="social-btn" href="https://www.instagram.com/lea_perfumes_sy/" target="_blank" rel="noopener noreferrer">
-  <i class="fa-brands fa-instagram"></i> Instagram
- </a>
- <a class="social-btn" href="https://www.facebook.com/share/1FTLvEhKWx/?mibextid=wwXIfr" target="_blank" rel="noopener noreferrer">
-  <i class="fa-brands fa-facebook"></i> Facebook
- </a>
-</div>
-
+<header class="topbar"><div class="brand-area"><div class="ea-logo">EA</div><div class="brand">LEA <span>PARFUM</span></div></div><div class="tagline">عالم من الروائح الفاخرة</div></header>
+<div class="social-buttons"><a class="social-btn" href="https://www.instagram.com/lea_perfumes_sy/" target="_blank" rel="noopener noreferrer"><i class="fa-brands fa-instagram"></i> Instagram</a><a class="social-btn" href="https://www.facebook.com/share/1FTLvEhKWx/?mibextid=wwXIfr" target="_blank" rel="noopener noreferrer"><i class="fa-brands fa-facebook"></i> Facebook</a></div>
 <main>
-
-<section class="hero" id="hero">
- <div style="color:var(--gold)">LEA PARFUM · اكتشف عطرك</div>
- <h1>العطر الذي يشبهك<br><span>يبدأ من هنا</span></h1>
- <p>أجب عن بعض الأسئلة واكتشف العطور الأقرب إلى ذوقك.</p>
- <button class="primary" onclick="showCategories()">اكتشف مجموعتنا ←</button>
-</section>
-
-<section id="home" class="hidden">
- <h2 class="section-title">اختر مجموعة العطور</h2>
- <div class="categories">
-  <button class="category" onclick="openCatalog('رجالي')"><span>♛</span>عطور رجالية</button>
-  <button class="category" onclick="openCatalog('نسائي')"><span>✿</span>عطور نسائية</button>
-  <button class="category" onclick="openCatalog('للجنسين')"><span>✧</span>عطور للجنسين</button>
-  <button class="category" onclick="openCatalog('VIP')"><span>♕</span>مجموعة ليا VIP</button>
- </div>
- <div style="text-align:center;margin:25px">
-  <button class="primary" onclick="startQuiz()">ابدأ اختبار اكتشاف عطرك</button>
- </div>
-</section>
-
-<section id="catalog" class="catalog hidden">
- <h2 class="section-title" id="catalogTitle"></h2>
- <p class="intro">اكتشف مجموعتنا</p>
- <div class="tools">
-  <input id="search" placeholder="ابحث عن عطر..." oninput="renderCatalog()">
- </div>
- <div class="grid" id="catalogItems"></div>
- <button class="secondary" onclick="showCategories()">العودة</button>
-</section>
-
-<section class="quiz hidden" id="quiz">
- <div class="quiz-head">
-  <span id="stepLabel"></span>
-  <span class="progress"><i id="progress"></i></span>
- </div>
- <div id="questionArea"></div>
- <div class="nav">
-  <button class="secondary" id="backBtn">السابق</button>
-  <button class="primary" id="nextBtn">التالي</button>
- </div>
-</section>
-
-<section class="results hidden" id="results">
- <h2 class="section-title">اقتراحات تناسب ذوقك</h2>
- <p id="summary"></p>
- <div class="grid" id="matches"></div>
- <div style="text-align:center;margin-top:25px">
-  <button class="primary" onclick="startQuiz()">إعادة الاختبار</button>
-  <button class="secondary" onclick="showCategories()">الرئيسية</button>
- </div>
-</section>
-
+<section class="hero" id="hero"><div style="color:var(--gold)">LEA PARFUM · اكتشف عطرك</div><h1>العطر الذي يشبهك<br><span>يبدأ من هنا</span></h1><p>أجب عن بعض الأسئلة واكتشف العطور الأقرب إلى ذوقك.</p><button class="primary" onclick="showCategories()">اكتشف مجموعتنا ←</button></section>
+<section id="home" class="hidden"><h2 class="section-title">اختر مجموعة العطور</h2><div class="categories"><button class="category" onclick="openCatalog('رجالي')"><span>♛</span>عطور رجالية</button><button class="category" onclick="openCatalog('نسائي')"><span>✿</span>عطور نسائية</button><button class="category" onclick="openCatalog('للجنسين')"><span>✧</span>عطور للجنسين</button><button class="category" onclick="openCatalog('VIP')"><span>♕</span>مجموعة ليا VIP</button></div><div style="text-align:center;margin:25px"><button class="primary" onclick="startQuiz()">ابدأ اختبار اكتشاف عطرك</button></div></section>
+<section id="catalog" class="catalog hidden"><h2 class="section-title" id="catalogTitle"></h2><p class="intro">اكتشف مجموعتنا</p><div class="tools"><input id="search" placeholder="ابحث عن عطر..." oninput="renderCatalog()"></div><div class="grid" id="catalogItems"></div><button class="secondary" onclick="showCategories()">العودة</button></section>
+<section class="quiz hidden" id="quiz"><div class="quiz-head"><span id="stepLabel"></span><span class="progress"><i id="progress"></i></span></div><div id="questionArea"></div><div class="nav"><button class="secondary" id="backBtn">السابق</button><button class="primary" id="nextBtn">التالي</button></div></section>
+<section class="results hidden" id="results"><h2 class="section-title">اقتراحات تناسب ذوقك</h2><p id="summary"></p><div class="grid" id="matches"></div><div style="text-align:center;margin-top:25px"><button class="primary" onclick="startQuiz()">إعادة الاختبار</button><button class="secondary" onclick="showCategories()">الرئيسية</button></div></section>
 </main>
-
-<div id="orderOverlay" class="order-overlay hidden" onclick="overlayClose(event)">
- <div class="order-modal">
-  <div class="order-head">
-   <h2>طلب عطر من LEA PARFUM</h2>
-   <button class="close-order" onclick="closeOrder()">×</button>
-  </div>
-
-  <div class="selected-product">
-   <div style="color:#b9a783;font-size:12px">العطر المختار</div>
-   <strong id="orderProductName">---</strong>
-   <div id="orderProductEnglish" class="english"></div>
-   <div id="orderProductDesc" style="color:#d4c8b5;font-size:13px"></div>
-  </div>
-
-  <form id="orderForm">
-   <label for="customerName">الاسم الكامل *</label>
-   <input id="customerName" type="text" placeholder="اكتب اسمك الكامل" required maxlength="80">
-
-   <label for="customerPhone">رقم الهاتف *</label>
-   <input id="customerPhone" type="tel" placeholder="رقم الهاتف مع رمز الدولة" required maxlength="25">
-
-   <label for="quantity">الكمية *</label>
-   <select id="quantity" required>
-    <option value="1">1</option>
-    <option value="2">2</option>
-    <option value="3">3</option>
-    <option value="4">4</option>
-    <option value="5">5</option>
-   </select>
-
-   <label for="customerAddress">عنوان التوصيل *</label>
-   <textarea id="customerAddress" placeholder="المدينة، المنطقة، الشارع..." required maxlength="400"></textarea>
-
-   <label for="orderNotes">ملاحظات إضافية (اختياري)</label>
-   <textarea id="orderNotes" placeholder="أي تفاصيل إضافية..." maxlength="400"></textarea>
-
-   <button class="send-order" type="submit">
-    <i class="fa-brands fa-whatsapp"></i>
-    إرسال الطلب عبر واتساب
-   </button>
-  </form>
-
-  <p class="order-disclaimer">
-   سيتم فتح واتساب لمراجعة تفاصيل طلبك وإرساله إلى متجر LEA PARFUM.
-  </p>
- </div>
-</div>
-
-<footer>
- LEA PARFUM
- <small>اختيار عطرك يبدأ من هنا</small>
-
- <div class="social-buttons">
-  <a class="social-btn" href="https://www.instagram.com/lea_perfumes_sy/" target="_blank" rel="noopener noreferrer">
-   <i class="fa-brands fa-instagram"></i> Instagram
-  </a>
-  <a class="social-btn" href="https://www.facebook.com/share/1FTLvEhKWx/?mibextid=wwXIfr" target="_blank" rel="noopener noreferrer">
-   <i class="fa-brands fa-facebook"></i> Facebook
-  </a>
- </div>
-
- <div class="founder">
-  <div class="founder-label">مؤسس الموقع</div>
-  <div class="founder-name">أحمد سعد الدين</div>
- </div>
-</footer>
-
+<div id="orderOverlay" class="order-overlay hidden" onclick="overlayClose(event)"><div class="order-modal"><div class="order-head"><h2>طلب عطر من LEA PARFUM</h2><button class="close-order" onclick="closeOrder()">×</button></div><div class="selected-product"><div style="color:#b9a783;font-size:12px">العطر المختار</div><strong id="orderProductName">---</strong><div id="orderProductEnglish" class="english"></div><div id="orderProductDesc" style="color:#d4c8b5;font-size:13px"></div></div><form id="orderForm"><label for="customerName">الاسم الكامل *</label><input id="customerName" type="text" placeholder="اكتب اسمك الكامل" required maxlength="80"><label for="customerPhone">رقم الهاتف *</label><input id="customerPhone" type="tel" placeholder="رقم الهاتف مع رمز الدولة" required maxlength="25"><label for="quantity">الكمية *</label><select id="quantity" required><option value="1">1</option><option value="2">2</option><option value="3">3</option><option value="4">4</option><option value="5">5</option></select><label for="customerAddress">عنوان التوصيل *</label><textarea id="customerAddress" placeholder="المدينة، المنطقة، الشارع..." required maxlength="400"></textarea><label for="orderNotes">ملاحظات إضافية (اختياري)</label><textarea id="orderNotes" placeholder="أي تفاصيل إضافية..." maxlength="400"></textarea><button class="send-order" type="submit"><i class="fa-brands fa-whatsapp"></i> إرسال الطلب عبر واتساب</button></form><p class="order-disclaimer">سيتم فتح واتساب لمراجعة تفاصيل طلبك وإرساله إلى متجر LEA PARFUM.</p></div></div>
+<footer>LEA PARFUM<small>اختيار عطرك يبدأ من هنا</small><div class="social-buttons"><a class="social-btn" href="https://www.instagram.com/lea_perfumes_sy/" target="_blank" rel="noopener noreferrer"><i class="fa-brands fa-instagram"></i> Instagram</a><a class="social-btn" href="https://www.facebook.com/share/1FTLvEhKWx/?mibextid=wwXIfr" target="_blank" rel="noopener noreferrer"><i class="fa-brands fa-facebook"></i> Facebook</a></div><div class="founder"><div class="founder-label">مؤسس الموقع</div><div class="founder-name">أحمد سعد الدين</div></div></footer>
 <script>
 const WHATSAPP_NUMBER="963991890234";
-
 const male=[
-["بلو شانيل","Blue de Chanel","منعش وخشبي وأنيق","ربيعي صيفي خريفي","منعش خشبي"],
-["سوفاج","Sauvage","منعش وحار مع لمسات حمضية","صيفي خريفي شتوي","منعش توابلي"],
-["انفيكتوس","Invictus","رائحة بحرية منعشة وحيوية","صيفي ربيعي","بحري منعش"],
-["بلاك اكسس","Black XS","حلو ودافئ مع التوابل","خريفي شتوي","حلو توابلي"],
-["ون مليون لاكي","One Million Lucky","حلو ودافئ مع العسل والبندق","شتوي خريفي","حلو دافئ"],
-["ون ميليون","One Million","توابل وعنبر وأخشاب دافئة","شتوي خريفي","توابلي دافئ"],
-["اكوا دي جو","Acqua di Gio","انتعاش بحري وحمضي","صيفي ربيعي","بحري منعش"],
-["لاكوست وايت","Lacoste White","رائحة نظيفة وحمضية ناعمة","صيفي ربيعي","نظيف حمضي"],
-["افينتوس","Aventus","فاكهي وخشبي بطابع فاخر","ربيعي صيفي","فاكهي خشبي"],
-["ليجيند","Legend","عشبي وخشبي متوازن","ربيعي خريفي","عشبي خشبي"],
-["فوياج","Voyage","تفاح أخضر وأوراق خضراء ومسك","ربيعي صيفي","أخضر مائي"],
-["كول وتر","Cool Water","بحري وعشبي منعش","ربيعي صيفي","بحري عشبي"],
-["ايروس","Versace Eros","نعناع وفانيليا ولمسات حلوة","شتوي صيفي","حلو منعش"],
-["سترونغر ويذ يو","Stronger With You","فانيليا وكستناء وتوابل دافئة","شتوي خريفي","حلو توابلي"]
+["بلو شانيل","Blue de Chanel","منعش وخشبي وأنيق","ربيعي صيفي خريفي","منعش خشبي"],["سوفاج","Sauvage","منعش وحار مع لمسات حمضية","صيفي خريفي شتوي","منعش توابلي"],["انفيكتوس","Invictus","رائحة بحرية منعشة وحيوية","صيفي ربيعي","بحري منعش"],["بلاك اكسس","Black XS","حلو ودافئ مع التوابل","خريفي شتوي","حلو توابلي"],["ون مليون لاكي","One Million Lucky","حلو ودافئ مع العسل والبندق","شتوي خريفي","حلو دافئ"],["ون ميليون","One Million","توابل وعنبر وأخشاب دافئة","شتوي خريفي","توابلي دافئ"],["اكوا دي جو","Acqua di Gio","انتعاش بحري وحمضي","صيفي ربيعي","بحري منعش"],["لاكوست وايت","Lacoste White","رائحة نظيفة وحمضية ناعمة","صيفي ربيعي","نظيف حمضي"],["افينتوس","Aventus","فاكهي وخشبي بطابع فاخر","ربيعي صيفي","فاكهي خشبي"],["ليجيند","Legend","عشبي وخشبي متوازن","ربيعي خريفي","عشبي خشبي"],["فوياج","Voyage","تفاح أخضر وأوراق خضراء ومسك","ربيعي صيفي","أخضر مائي"],["كول وتر","Cool Water","بحري وعشبي منعش","ربيعي صيفي","بحري عشبي"],["ايروس","Versace Eros","نعناع وفانيليا ولمسات حلوة","شتوي صيفي","حلو منعش"],["سترونغر ويذ يو","Stronger With You","فانيليا وكستناء وتوابل دافئة","شتوي خريفي","حلو توابلي"]
 ].map(x=>product(x,"رجالي"));
-
 const women=[
-["بربري هير","Burberry Her","فاكهي وزهري مع لمسات دافئة","ربيعي صيفي","فاكهي زهري"],
-["اولمبيا","Olympéa","فانيليا وعنبر بطابع دافئ","شتائي خريفي","حلو عنبري"],
-["ماي وي","My Way","زهري ناعم وأنيق","ربيعي خريفي","زهري ناعم"],
-["بلاك ابيوم","Black Opium","قهوة وفانيليا وياسمين","شتائي خريفي","قهوة حلو"],
-["جود غيرل","Good Girl","قهوة ولوز وزهور دافئة","شتائي خريفي","قهوة دافئ"],
-["سي","Sì","فاكهي وزهري مع الفانيليا","شتائي خريفي","فاكهي زهري"],
-["لافي بيل","La Vie Est Belle","حلو وزهري ودافئ","شتائي خريفي","حلو زهري"],
-["جادور","J'adore","باقة زهور أنيقة","ربيعي صيفي خريفي","زهري فاكهي"],
-["مس ديور","Miss Dior","حمضيات وزهور ومسك أبيض","ربيعي صيفي","حمضي زهري"],
-["توم فورد","Tom Ford","غني ودافئ وذو طابع فاخر","شتائي خريفي","كاكاو توابلي"]
+["بربري هير","Burberry Her","فاكهي وزهري مع لمسات دافئة","ربيعي صيفي","فاكهي زهري"],["اولمبيا","Olympéa","فانيليا وعنبر بطابع دافئ","شتائي خريفي","حلو عنبري"],["ماي وي","My Way","زهري ناعم وأنيق","ربيعي خريفي","زهري ناعم"],["بلاك ابيوم","Black Opium","قهوة وفانيليا وياسمين","شتائي خريفي","قهوة حلو"],["جود غيرل","Good Girl","قهوة ولوز وزهور دافئة","شتائي خريفي","قهوة دافئ"],["سي","Sì","فاكهي وزهري مع الفانيليا","شتائي خريفي","فاكهي زهري"],["لافي بيل","La Vie Est Belle","حلو وزهري ودافئ","شتائي خريفي","حلو زهري"],["جادور","J'adore","باقة زهور أنيقة","ربيعي صيفي خريفي","زهري فاكهي"],["مس ديور","Miss Dior","حمضيات وزهور ومسك أبيض","ربيعي صيفي","حمضي زهري"],["توم فورد","Tom Ford","غني ودافئ وذو طابع فاخر","شتائي خريفي","كاكاو توابلي"]
 ].map(x=>product(x,"نسائي"));
-
 const unisex=[
-["ايربا بورا","Erba Pura","فاكهي وحمضي مع المسك والعنبر","ربيعي صيفي","فاكهي منعش"],
-["بكرات روج","Baccarat Rouge","عنبر وأخشاب ولمسات دافئة","شتائي خريفي","خشبي دافئ"],
-["سترونج مي","Strong Me","فانيليا وخشب وعنبر","شتائي خريفي","حلو عنبري"],
-["مضاوي","Madawi","فاكهي وزهري مع المسك","شتائي خريفي","فاكهي زهري"],
-["جولدن دست","Golden Dust","عسل ومسك وفانيليا","شتائي خريفي","عسلي دافئ"],
-["سلطان","Sultan","ورد ومسك وعنبر وصندل","شتائي","زهري خشبي"]
+["ايربا بورا","Erba Pura","فاكهي وحمضي مع المسك والعنبر","ربيعي صيفي","فاكهي منعش"],["بكرات روج","Baccarat Rouge","عنبر وأخشاب ولمسات دافئة","شتائي خريفي","خشبي دافئ"],["سترونج مي","Strong Me","فانيليا وخشب وعنبر","شتائي خريفي","حلو عنبري"],["مضاوي","Madawi","فاكهي وزهري مع المسك","شتائي خريفي","فاكهي زهري"],["جولدن دست","Golden Dust","عسل ومسك وفانيليا","شتائي خريفي","عسلي دافئ"],["سلطان","Sultan","ورد ومسك وعنبر وصندل","شتائي","زهري خشبي"]
 ].map(x=>product(x,"للجنسين"));
-
 const vip=[
-["ليا ميرا","Lea Mira","فاكهي وزهري مع الفانيليا والمسك","ربيعي صيفي","فاكهي زهري"],
-["ليا كاربونادا","Lea Carbonada","توابل شرقية ومسك وأخشاب","شتائي خريفي","شرقي دافئ"],
-["ليا جرافيتي","Lea Gravity","ياسمين وزعفران وعنبر وأخشاب","شتائي خريفي","زهري عنبري"],
-["ليا روبي","Lea Ruby","فاكهي وزهري مع المسك","ربيعي صيفي","فاكهي زهري"],
-["ليا لامارا","Lea Lamara","ورد وزهور وعنبر ومسك","شتائي خريفي","زهري"],
-["ليا ايفيرا","Lea Evera","حمضيات وجلد وأخشاب ومسك","شتائي خريفي","جلدي خشبي"],
-["ليا اسيسنس","Lea Essence","حمضيات وأعشاب وخشب","شتائي خريفي","عشبي دافئ"],
-["ليا ايليغنس","Lea Elegance","حمضيات وتوابل وأخشاب","شتائي خريفي","حمضي خشبي"],
-["ليا عود","Lea Oud","عود وتوابل شرقية","شتائي خريفي","عود شرقي"],
-["ليا عود انتنس","Lea Oud Intense","عود وزهور وفانيليا","شتائي خريفي","عود دافئ"]
+["ليا ميرا","Lea Mira","فاكهي وزهري مع الفانيليا والمسك","ربيعي صيفي","فاكهي زهري"],["ليا كاربونادا","Lea Carbonada","توابل شرقية ومسك وأخشاب","شتائي خريفي","شرقي دافئ"],["ليا جرافيتي","Lea Gravity","ياسمين وزعفران وعنبر وأخشاب","شتائي خريفي","زهري عنبري"],["ليا روبي","Lea Ruby","فاكهي وزهري مع المسك","ربيعي صيفي","فاكهي زهري"],["ليا لامارا","Lea Lamara","ورد وزهور وعنبر ومسك","شتائي خريفي","زهري"],["ليا ايفيرا","Lea Evera","حمضيات وجلد وأخشاب ومسك","شتائي خريفي","جلدي خشبي"],["ليا اسيسنس","Lea Essence","حمضيات وأعشاب وخشب","شتائي خريفي","عشبي دافئ"],["ليا ايليغنس","Lea Elegance","حمضيات وتوابل وأخشاب","شتائي خريفي","حمضي خشبي"],["ليا عود","Lea Oud","عود وتوابل شرقية","شتائي خريفي","عود شرقي"],["ليا عود انتنس","Lea Oud Intense","عود وزهور وفانيليا","شتائي خريفي","عود دافئ"]
 ].map(x=>product(x,"VIP"));
-
-function product(x,category){
- return {
-  name:x[0],english:x[1],desc:x[2],
-  season:x[3],type:x[4],category
- };
-}
-
-const all=[...male,...women,...unisex,...vip];
-let step=0,answers=[];
-let currentCategory="رجالي";
-let selectedProduct=null;
-
-const questions=[
- {title:"لمن تبحث عن عطر؟",opts:["رجالي","نسائي","للجنسين","VIP"]},
- {title:"أي روائح تحب؟",opts:["منعشة وحمضية","خشبية ودافئة","حلوة وناعمة","توابل وشرقية","بحرية ونظيفة","زهرية وفاكهية"]},
- {title:"في أي فصل ستستخدم العطر؟",opts:["صيفي","شتوي","ربيعي","خريفي","جميع الفصول"]},
- {title:"أي طابع تفضل؟",opts:["أنيق وكلاسيكي","عصري وجريء","فاخر ومميز","هادئ ونظيف"]},
- {title:"متى ستستخدمه؟",opts:["كل يوم","العمل والمناسبات","السهرات","كل الأوقات"]}
-];
-
-function $(id){return document.getElementById(id)}
-
-function hideAll(){
- ["hero","home","catalog","quiz","results"].forEach(id=>{
-  $(id).classList.add("hidden");
- });
-}
-
-function showCategories(){
- hideAll();
- $("home").classList.remove("hidden");
- window.scrollTo({top:0,behavior:"smooth"});
-}
-
-function startQuiz(){
- hideAll();
- $("quiz").classList.remove("hidden");
- step=0;answers=[];
- showQuestion();
- window.scrollTo({top:0,behavior:"smooth"});
-}
-
-function showQuestion(){
- const q=questions[step];
- $("stepLabel").textContent=`السؤال ${step+1} من ${questions.length}`;
- $("progress").style.width=((step+1)/questions.length*100)+"%";
- $("questionArea").innerHTML=`
- <div class="question-title">${q.title}</div>
- <div class="options">
- ${q.opts.map((o,i)=>`
- <button class="option ${answers[step]===i?"selected":""}" data-i="${i}">${o}</button>
- `).join("")}
- </div>`;
- document.querySelectorAll(".option").forEach(b=>{
-  b.onclick=()=>{
-   answers[step]=Number(b.dataset.i);
-   showQuestion();
-  };
- });
- $("backBtn").style.visibility=step===0?"hidden":"visible";
- $("nextBtn").textContent=step===questions.length-1?"عرض النتائج":"التالي";
-}
-
-function score(p){
- let points=10,reasons=[];
- const category=["رجالي","نسائي","للجنسين","VIP"][answers[0]];
- if(p.category!==category)return {score:-1,reasons:[]};
- reasons.push("من المجموعة التي اخترتها");
- const type=p.type;
- const pref=questions[1].opts[answers[1]];
- const keywords={
-  "منعشة وحمضية":["منعش","حمضي","مائي","بحري","نظيف"],
-  "خشبية ودافئة":["خشبي","دافئ","جلدي","عود","شرقي"],
-  "حلوة وناعمة":["حلو","فاكهي","عسلي","زهري"],
-  "توابل وشرقية":["توابلي","شرقي","عود","عنبر"],
-  "بحرية ونظيفة":["بحري","مائي","نظيف","أخضر"],
-  "زهرية وفاكهية":["زهري","فاكهي"]
- };
- if(keywords[pref].some(k=>type.includes(k))){
-  points+=6;reasons.push("يتوافق مع الرائحة التي تحبها");
- }
- const season=questions[2].opts[answers[2]];
- if(season==="جميع الفصول"||p.season.includes(season)){
-  points+=4;reasons.push("مناسب للموسم الذي اخترته");
- }
- const style=questions[3].opts[answers[3]];
- const styleMap={
-  "أنيق وكلاسيكي":["خشبي","نظيف"],
-  "عصري وجريء":["منعش","فاكهي","توابلي"],
-  "فاخر ومميز":["شرقي","دافئ","عود"],
-  "هادئ ونظيف":["نظيف","منعش","زهري"]
- };
- if(styleMap[style].some(k=>type.includes(k))){
-  points+=3;reasons.push("يتناسب مع الطابع الذي تفضله");
- }
- points+=1;
- return {score:points,reasons};
-}
-
-function showResults(){
- hideAll();
- $("results").classList.remove("hidden");
- const category=["رجالي","نسائي","للجنسين","VIP"][answers[0]];
- $("summary").textContent=
- `المجموعة: ${category} · الرائحة المفضلة: ${questions[1].opts[answers[1]]} · الموسم: ${questions[2].opts[answers[2]]}`;
- const ranked=all.map(p=>({p,...score(p)}))
-  .filter(x=>x.score>=0)
-  .sort((a,b)=>b.score-a.score)
-  .slice(0,3);
-
- $("matches").innerHTML=ranked.map(({p,reasons},i)=>`
- <article class="match">
-  <div style="color:var(--gold)">الاختيار رقم ${i+1}</div>
-  <h3>${p.name}</h3>
-  <div class="english">${p.english}</div>
-  <p>${p.desc}</p>
-  <div>
-   <span class="pill">${p.type}</span>
-   <span class="pill">${p.season}</span>
-  </div>
-  <div class="details-box">
-   <b>لماذا نقترحه؟</b>
-   <ul>${reasons.map(r=>`<li>${r}</li>`).join("")}</ul>
-  </div>
-  <button class="order-btn" onclick="openOrderByName(${all.indexOf(p)})">
-   <i class="fa-brands fa-whatsapp"></i> اطلب هذا العطر
-  </button>
- </article>
- `).join("")||"<p>لا توجد نتائج مناسبة.</p>";
- window.scrollTo({top:0,behavior:"smooth"});
-}
-
-$("nextBtn").onclick=()=>{
- if(answers[step]===undefined){
-  alert("يرجى اختيار إجابة");return;
- }
- if(step<questions.length-1){step++;showQuestion()}
- else{showResults()}
-};
-
-$("backBtn").onclick=()=>{
- if(step>0){step--;showQuestion()}
-};
-
-function openCatalog(cat){
- currentCategory=cat;
- hideAll();
- $("catalog").classList.remove("hidden");
- $("catalogTitle").textContent="العطور "+cat;
- $("search").value="";
- renderCatalog();
- window.scrollTo({top:0,behavior:"smooth"});
-}
-
-function renderCatalog(){
- const q=$("search").value.toLowerCase();
- const list=all.filter(p=>
-  p.category===currentCategory&&
-  (p.name+" "+p.english).toLowerCase().includes(q)
- );
- $("catalogItems").innerHTML=list.map(p=>`
- <article class="match">
-  <h3>${p.name}</h3>
-  <div class="english">${p.english}</div>
-  <p>${p.desc}</p>
-  <span class="pill">${p.type}</span>
-  <span class="pill">${p.season}</span>
-  <button class="order-btn" onclick="openOrderByName(${all.indexOf(p)})">
-   <i class="fa-brands fa-whatsapp"></i> اطلب هذا العطر
-  </button>
- </article>
- `).join("")||"<p>لا توجد نتائج.</p>";
-}
-
-function openOrderByName(index){
- const p=all[index];
- if(!p)return;
- selectedProduct=p;
- $("orderProductName").textContent=p.name;
- $("orderProductEnglish").textContent=p.english;
- $("orderProductDesc").textContent=p.desc;
- $("orderForm").reset();
- $("orderOverlay").classList.remove("hidden");
- document.body.style.overflow="hidden";
-}
-
-function closeOrder(){
- $("orderOverlay").classList.add("hidden");
- document.body.style.overflow="";
-}
-
-function overlayClose(event){
- if(event.target===$("orderOverlay"))closeOrder();
-}
-
-$("orderForm").addEventListener("submit",function(event){
- event.preventDefault();
- if(!selectedProduct)return;
-
- const name=$("customerName").value.trim();
- const phone=$("customerPhone").value.trim();
- const quantity=$("quantity").value;
- const address=$("customerAddress").value.trim();
- const notes=$("orderNotes").value.trim();
-
- if(!name||!phone||!address){
-  alert("يرجى ملء جميع الحقول المطلوبة");
-  return;
- }
-
- const message=
-`🖤 طلب جديد من LEA PARFUM
-
-🌸 العطر: ${selectedProduct.name}
-🌸 الاسم بالإنجليزية: ${selectedProduct.english}
-📦 الكمية: ${quantity}
-
-👤 اسم العميل: ${name}
-📱 رقم الهاتف: ${phone}
-📍 عنوان التوصيل: ${address}
-📝 ملاحظات: ${notes||"لا توجد"}
-
-شكراً لاختياركم LEA PARFUM ✨`;
-
- const url="https://wa.me/"+WHATSAPP_NUMBER+"?text="+encodeURIComponent(message);
- window.open(url,"_blank","noopener,noreferrer");
-});
-
+function product(x,category){return {name:x[0],english:x[1],desc:x[2],season:x[3],type:x[4],category,image:x[1]==="Lea Mira"?"mira.jpg":""}}
+const all=[...male,...women,...unisex,...vip];let step=0,answers=[];let currentCategory="رجالي";let selectedProduct=null;
+const questions=[{title:"لمن تبحث عن عطر؟",opts:["رجالي","نسائي","للجنسين","VIP"]},{title:"أي روائح تحب؟",opts:["منعشة وحمضية","خشبية ودافئة","حلوة وناعمة","توابل وشرقية","بحرية ونظيفة","زهرية وفاكهية"]},{title:"في أي فصل ستستخدم العطر؟",opts:["صيفي","شتوي","ربيعي","خريفي","جميع الفصول"]},{title:"أي طابع تفضل؟",opts:["أنيق وكلاسيكي","عصري وجريء","فاخر ومميز","هادئ ونظيف"]},{title:"متى ستستخدمه؟",opts:["كل يوم","العمل والمناسبات","السهرات","كل الأوقات"]}];
+function $(id){return document.getElementById(id)}function hideAll(){["hero","home","catalog","quiz","results"].forEach(id=>$(id).classList.add("hidden"))}
+function showCategories(){hideAll();$("home").classList.remove("hidden");window.scrollTo({top:0,behavior:"smooth"})}function startQuiz(){hideAll();$("quiz").classList.remove("hidden");step=0;answers=[];showQuestion();window.scrollTo({top:0,behavior:"smooth"})}
+function showQuestion(){const q=questions[step];$("stepLabel").textContent=`السؤال ${step+1} من ${questions.length}`;$("progress").style.width=((step+1)/questions.length*100)+"%";$("questionArea").innerHTML=`<div class="question-title">${q.title}</div><div class="options">${q.opts.map((o,i)=>`<button class="option ${answers[step]===i?"selected":""}" data-i="${i}">${o}</button>`).join("")}</div>`;document.querySelectorAll(".option").forEach(b=>{b.onclick=()=>{answers[step]=Number(b.dataset.i);showQuestion()}});$("backBtn").style.visibility=step===0?"hidden":"visible";$("nextBtn").textContent=step===questions.length-1?"عرض النتائج":"التالي"}
+function score(p){let points=10,reasons=[];const category=["رجالي","نسائي","للجنسين","VIP"][answers[0]];if(p.category!==category)return {score:-1,reasons:[]};reasons.push("من المجموعة التي اخترتها");const type=p.type;const pref=questions[1].opts[answers[1]];const keywords={"منعشة وحمضية":["منعش","حمضي","مائي","بحري","نظيف"],"خشبية ودافئة":["خشبي","دافئ","جلدي","عود","شرقي"],"حلوة وناعمة":["حلو","فاكهي","عسلي","زهري"],"توابل وشرقية":["توابلي","شرقي","عود","عنبر"],"بحرية ونظيفة":["بحري","مائي","نظيف","أخضر"],"زهرية وفاكهية":["زهري","فاكهي"]};if(keywords[pref].some(k=>type.includes(k))){points+=6;reasons.push("يتوافق مع الرائحة التي تحبها")}const season=questions[2].opts[answers[2]];if(season==="جميع الفصول"||p.season.includes(season)){points+=4;reasons.push("مناسب للموسم الذي اخترته")}const style=questions[3].opts[answers[3]];const styleMap={"أنيق وكلاسيكي":["خشبي","نظيف"],"عصري وجريء":["منعش","فاكهي","توابلي"],"فاخر ومميز":["شرقي","دافئ","عود"],"هادئ ونظيف":["نظيف","منعش","زهري"]};if(styleMap[style].some(k=>type.includes(k))){points+=3;reasons.push("يتناسب مع الطابع الذي تفضله")}points+=1;return {score:points,reasons}}
+function imageMarkup(p){return p.image?`<img class="product-image ${p.english==="Lea Mira"?"mira-image":""}" src="${p.image}" alt="${p.english}" loading="lazy">`:""}
+function showResults(){hideAll();$("results").classList.remove("hidden");const category=["رجالي","نسائي","للجنسين","VIP"][answers[0]];$("summary").textContent=`المجموعة: ${category} · الرائحة المفضلة: ${questions[1].opts[answers[1]]} · الموسم: ${questions[2].opts[answers[2]]}`;const ranked=all.map(p=>({p,...score(p)})).filter(x=>x.score>=0).sort((a,b)=>b.score-a.score).slice(0,3);$("matches").innerHTML=ranked.map(({p,reasons},i)=>`<article class="match">${imageMarkup(p)}<div style="color:var(--gold)">الاختيار رقم ${i+1}</div><h3>${p.name}</h3><div class="english">${p.english}</div><p>${p.desc}</p><div><span class="pill">${p.type}</span><span class="pill">${p.season}</span></div><div class="details-box"><b>لماذا نقترحه؟</b><ul>${reasons.map(r=>`<li>${r}</li>`).join("")}</ul></div><button class="order-btn" onclick="openOrderByName(${all.indexOf(p)})"><i class="fa-brands fa-whatsapp"></i> اطلب هذا العطر</button></article>`).join("")||"<p>لا توجد نتائج مناسبة.</p>";window.scrollTo({top:0,behavior:"smooth"})}
+$("nextBtn").onclick=()=>{if(answers[step]===undefined){alert("يرجى اختيار إجابة");return}if(step<questions.length-1){step++;showQuestion()}else{showResults()}};$("backBtn").onclick=()=>{if(step>0){step--;showQuestion()}};
+function openCatalog(cat){currentCategory=cat;hideAll();$("catalog").classList.remove("hidden");$("catalogTitle").textContent="العطور "+cat;$("search").value="";renderCatalog();window.scrollTo({top:0,behavior:"smooth"})}
+function renderCatalog(){const q=$("search").value.toLowerCase();const list=all.filter(p=>p.category===currentCategory&&(p.name+" "+p.english).toLowerCase().includes(q));$("catalogItems").innerHTML=list.map(p=>`<article class="match">${imageMarkup(p)}<h3>${p.name}</h3><div class="english">${p.english}</div><p>${p.desc}</p><span class="pill">${p.type}</span><span class="pill">${p.season}</span><button class="order-btn" onclick="openOrderByName(${all.indexOf(p)})"><i class="fa-brands fa-whatsapp"></i> اطلب هذا العطر</button></article>`).join("")||"<p>لا توجد نتائج.</p>"}
+function openOrderByName(index){const p=all[index];if(!p)return;selectedProduct=p;$("orderProductName").textContent=p.name;$("orderProductEnglish").textContent=p.english;$("orderProductDesc").textContent=p.desc;$("orderForm").reset();$("orderOverlay").classList.remove("hidden");document.body.style.overflow="hidden"}
+function closeOrder(){$("orderOverlay").classList.add("hidden");document.body.style.overflow=""}function overlayClose(event){if(event.target===$("orderOverlay"))closeOrder()}
+$("orderForm").addEventListener("submit",function(event){event.preventDefault();if(!selectedProduct)return;const name=$("customerName").value.trim(),phone=$("customerPhone").value.trim(),quantity=$("quantity").value,address=$("customerAddress").value.trim(),notes=$("orderNotes").value.trim();if(!name||!phone||!address){alert("يرجى ملء جميع الحقول المطلوبة");return}const message=`🖤 طلب جديد من LEA PARFUM\n\n🌸 العطر: ${selectedProduct.name}\n🌸 الاسم بالإنجليزية: ${selectedProduct.english}\n📦 الكمية: ${quantity}\n\n👤 اسم العميل: ${name}\n📱 رقم الهاتف: ${phone}\n📍 عنوان التوصيل: ${address}\n📝 ملاحظات: ${notes||"لا توجد"}\n\nشكراً لاختياركم LEA PARFUM ✨`;const url="https://wa.me/"+WHATSAPP_NUMBER+"?text="+encodeURIComponent(message);window.open(url,"_blank","noopener,noreferrer")});
 showCategories();
 </script>
-
 </body>
 </html>
