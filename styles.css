@@ -1,93 +1,76 @@
 
 @import url('https://fonts.googleapis.com/css2?family=Amiri:wght@400;700&family=Cairo:wght@400;500;600;700;800&display=swap');
 
-:root{--bg:#050505;--panel:#15130f;--gold:#c6a66a;--gold2:#ead6a5;--muted:#c5b9a5;--line:#4b3b22}
-*{box-sizing:border-box}
-html{background:#050505}
-body{margin:0;background:#050505;color:#f4eee3;font-family:Cairo,Arial,sans-serif;min-height:100vh;position:relative;isolation:isolate;overflow-x:hidden}
-body::before{content:"";position:fixed;z-index:-1;pointer-events:none;width:min(95vw,680px);height:min(95vw,680px);left:50%;top:48%;transform:translate(-50%,-50%);background:url("/lea-parfume-logo-original-crop.png") center/contain no-repeat;opacity:.13}
-.topbar{max-width:1100px;margin:auto;padding:12px 24px;min-height:105px;display:flex;align-items:center;justify-content:space-between;border-bottom:1px solid #c6a66a35}
-.brand{display:flex;align-items:center;justify-content:center;text-decoration:none}
-.brand img{display:block;width:115px;height:95px;object-fit:contain;border:0;border-radius:0;background:transparent;filter:drop-shadow(0 0 14px #c6a66a55)}
-.tag,.eyebrow{color:var(--gold);font-size:12px;letter-spacing:1px}
-main{max-width:850px;margin:auto;padding:28px 20px 70px}
-.hero{text-align:center;padding:76px 12px 62px;position:relative}
-.hero h1{font-size:clamp(38px,8vw,66px);line-height:1.35;margin:18px 0;color:#f8f1e5;text-shadow:0 3px 25px #000}
-.hero h1 em{font-style:normal;color:var(--gold2)}
-.hero p{max-width:570px;margin:0 auto 28px;color:#d0c4b0;line-height:2;font-size:15px;text-shadow:0 2px 12px #000}
-button{font:inherit;cursor:pointer;border:0}
-.primary{background:linear-gradient(135deg,#f0dba8,#b58b4c);color:#17120a;padding:14px 30px;border-radius:7px;font-weight:800;box-shadow:0 8px 35px #c6a66a40}
-.primary span{margin-right:14px}
-.secondary{background:#0b0a08;color:var(--gold2);border:1px solid var(--line);padding:11px 22px;border-radius:6px}
-.ornament{display:flex;align-items:center;justify-content:center;gap:15px;color:var(--gold);margin-top:46px}
-.ornament i{height:1px;width:70px;background:linear-gradient(90deg,transparent,var(--gold))}
-.ornament i:last-child{transform:rotate(180deg)}
-.quiz,.results{background:linear-gradient(145deg,#17140fee,#100f0df2);border:1px solid var(--line);border-radius:16px;padding:clamp(20px,5vw,38px);box-shadow:0 24px 80px #000b;backdrop-filter:blur(8px)}
-.hidden{display:none}
-.quiz-head{display:flex;align-items:center;justify-content:space-between;color:var(--gold);font-size:13px;margin-bottom:28px}
-.progress{width:45%;height:4px;background:#393022;border-radius:8px;overflow:hidden}
-.progress i{display:block;width:16.6%;height:100%;background:var(--gold);transition:width .25s}
-h2{font-size:29px;color:var(--gold2);margin:0 0 12px}
-.question-title{font-size:25px;margin:0 0 8px}
-.hint{color:var(--muted);font-size:13px;margin-bottom:22px}
-.choices{display:grid;grid-template-columns:repeat(2,1fr);gap:12px}
-.choice{border:1px solid #4b3b22;background:#100f0d;color:#eee4d2;border-radius:9px;padding:17px 14px;text-align:right;transition:.2s}
-.choice:hover,.choice.selected{border-color:var(--gold);background:#292114;color:var(--gold2)}
-.choice small{display:block;color:var(--muted);font-size:11px;margin-top:4px}
-.nav{display:flex;justify-content:space-between;margin-top:28px}
-.nav button:disabled{opacity:.35;cursor:not-allowed}
-.results p{color:var(--muted);line-height:2}
-.empty{border:1px dashed var(--line);border-radius:10px;padding:24px;color:var(--muted);line-height:2}
-.match{padding:18px;border:1px solid var(--line);border-radius:9px;margin:12px 0;background:#100f0d}
-.match strong{color:var(--gold2)}
-footer{border-top:1px solid #c6a66a25;padding:25px;text-align:center;color:var(--gold);letter-spacing:2px}
-footer small{display:block;color:var(--muted);letter-spacing:0;margin-top:5px}
-@media(max-width:560px){.tag{font-size:10px}.hero{padding:55px 5px 48px}.choices{grid-template-columns:1fr}.brand img{width:95px;height:85px}.topbar{min-height:90px;padding:10px 16px}.nav button{padding:10px 16px}body::before{width:100vw;height:100vw;opacity:.11}}
-/* ARKA PLAN LOGOSU */
-body{
-  position:relative;
-  isolation:isolate;
-}
-body::before{
-  content:"";
-  position:fixed;
-  inset:0;
-  z-index:-1;
-  pointer-events:none;
-  background-image:url('/assets/lea-logo.jpeg');
-  background-repeat:no-repeat;
-  background-position:center center;
-  background-size:min(90vw,650px) auto;
-  opacity:.22;
+:root {
+  --bg: #050505;
+  --panel: #15130f;
+  --gold: #D4AF37;
+  --gold2: #ead6a5;
+  --muted: #c5b9a5;
+  --line: #4b3b22;
 }
 
-/* ÜST LOGO */
-.brand img{
-  width:68px!important;
-  height:68px!important;
-  min-width:68px;
-  object-fit:contain!important;
-  border-radius:50%!important;
-  border:2px solid #c6a66a!important;
-  padding:5px;
-  background:#050505;
-  overflow:hidden;
+* { box-sizing: border-box; }
+
+html { background: #050505; }
+
+body {
+  margin: 0;
+  background: #050505;
+  color: #f4eee3;
+  font-family: Cairo, Arial, sans-serif;
+  min-height: 100vh;
+  position: relative;
+  isolation: isolate;
+  overflow-x: hidden;
 }
+
+/* TEK VE SABİT ARKA PLAN LOGOSU */
+body::before {
+  content: "";
+  position: fixed;
+  inset: 0;
+  z-index: -1;
+  pointer-events: none;
+  background-image: url("/lea-parfume-logo-original-crop.png");
+  background-repeat: no-repeat;
+  background-position: center center;
+  background-size: min(85vw, 560px) auto;
+  opacity: 0.20;
+}
+
+.topbar {
+  max-width: 1100px;
+  margin: auto;
+  padding: 12px 24px;
+  min-height: 105px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  border-bottom: 1px solid #c6a66a35;
+}
+
 .brand {
   display: flex;
   align-items: center;
+  justify-content: center;
   gap: 10px;
   text-decoration: none;
 }
 
 .brand img {
-  width: 58px;
-  height: 58px;
-  object-fit: contain;
   display: block;
+  width: 68px;
+  height: 68px;
+  object-fit: contain;
+  border: 0;
+  border-radius: 0;
+  background: transparent;
+  filter: drop-shadow(0 0 14px #c6a66a55);
 }
 
-.brand span {
+.brand span,
+.brand span b {
   color: #D4AF37 !important;
   font-family: Georgia, serif;
   font-size: 23px;
@@ -96,54 +79,229 @@ body::before{
   line-height: 1;
 }
 
-.brand span b {
-  color: #D4AF37 !important;
-  font-weight: 700;
+.tag, .eyebrow {
+  color: var(--gold);
+  font-size: 12px;
+  letter-spacing: 1px;
 }
-body {
+
+main {
+  max-width: 850px;
+  margin: auto;
+  padding: 28px 20px 70px;
+}
+
+.hero {
+  text-align: center;
+  padding: 76px 12px 62px;
   position: relative;
-  background: #050505;
 }
 
-body::before {
-  content: "";
-  position: fixed;
-  inset: 0;
-  background-image: url('/lea-parfume-logo-original-crop.png');
-  background-repeat: no-repeat;
-  background-position: center center;
-  background-size: min(75vw, 520px);
-  opacity: 0.12;
-  pointer-events: none;
-  z-index: 0;
+.hero h1 {
+  font-size: clamp(38px,8vw,66px);
+  line-height: 1.35;
+  margin: 18px 0;
+  color: #f8f1e5;
+  text-shadow: 0 3px 25px #000;
 }
 
-.topbar,
-main,
+.hero h1 em {
+  font-style: normal;
+  color: var(--gold2);
+}
+
+.hero p {
+  max-width: 570px;
+  margin: 0 auto 28px;
+  color: #d0c4b0;
+  line-height: 2;
+  font-size: 15px;
+  text-shadow: 0 2px 12px #000;
+}
+
+button {
+  font: inherit;
+  cursor: pointer;
+  border: 0;
+}
+
+.primary {
+  background: linear-gradient(135deg,#f0dba8,#b58b4c);
+  color: #17120a;
+  padding: 14px 30px;
+  border-radius: 7px;
+  font-weight: 800;
+  box-shadow: 0 8px 35px #c6a66a40;
+}
+
+.primary span { margin-right: 14px; }
+
+.secondary {
+  background: #0b0a08;
+  color: var(--gold2);
+  border: 1px solid var(--line);
+  padding: 11px 22px;
+  border-radius: 6px;
+}
+
+.ornament {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 15px;
+  color: var(--gold);
+  margin-top: 46px;
+}
+
+.ornament i {
+  height: 1px;
+  width: 70px;
+  background: linear-gradient(90deg,transparent,var(--gold));
+}
+
+.ornament i:last-child { transform: rotate(180deg); }
+
+.quiz, .results {
+  background: linear-gradient(145deg,#17140fee,#100f0df2);
+  border: 1px solid var(--line);
+  border-radius: 16px;
+  padding: clamp(20px,5vw,38px);
+  box-shadow: 0 24px 80px #000b;
+  backdrop-filter: blur(8px);
+}
+
+.hidden { display: none; }
+
+.quiz-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  color: var(--gold);
+  font-size: 13px;
+  margin-bottom: 28px;
+}
+
+.progress {
+  width: 45%;
+  height: 4px;
+  background: #393022;
+  border-radius: 8px;
+  overflow: hidden;
+}
+
+.progress i {
+  display: block;
+  width: 16.6%;
+  height: 100%;
+  background: var(--gold);
+  transition: width .25s;
+}
+
+h2 {
+  font-size: 29px;
+  color: var(--gold2);
+  margin: 0 0 12px;
+}
+
+.question-title {
+  font-size: 25px;
+  margin: 0 0 8px;
+}
+
+.hint {
+  color: var(--muted);
+  font-size: 13px;
+  margin-bottom: 22px;
+}
+
+.choices {
+  display: grid;
+  grid-template-columns: repeat(2,1fr);
+  gap: 12px;
+}
+
+.choice {
+  border: 1px solid #4b3b22;
+  background: #100f0d;
+  color: #eee4d2;
+  border-radius: 9px;
+  padding: 17px 14px;
+  text-align: right;
+  transition: .2s;
+}
+
+.choice:hover, .choice.selected {
+  border-color: var(--gold);
+  background: #292114;
+  color: var(--gold2);
+}
+
+.choice small {
+  display: block;
+  color: var(--muted);
+  font-size: 11px;
+  margin-top: 4px;
+}
+
+.nav {
+  display: flex;
+  justify-content: space-between;
+  margin-top: 28px;
+}
+
+.nav button:disabled {
+  opacity: .35;
+  cursor: not-allowed;
+}
+
+.results p {
+  color: var(--muted);
+  line-height: 2;
+}
+
+.empty {
+  border: 1px dashed var(--line);
+  border-radius: 10px;
+  padding: 24px;
+  color: var(--muted);
+  line-height: 2;
+}
+
+.match {
+  padding: 18px;
+  border: 1px solid var(--line);
+  border-radius: 9px;
+  margin: 12px 0;
+  background: #100f0d;
+}
+
+.match strong { color: var(--gold2); }
+
 footer {
-  position: relative;
-  z-index: 1;
-}
-body {
-  background: #050505 !important;
-  position: relative;
-  isolation: isolate;
+  border-top: 1px solid #c6a66a25;
+  padding: 25px;
+  text-align: center;
+  color: var(--gold);
+  letter-spacing: 2px;
 }
 
-body::before {
-  content: "";
-  display: block !important;
-  position: fixed !important;
-  inset: 0 !important;
-  z-index: -1 !important;
-  background-image: url('/lea-parfume-logo-original-crop.png') !important;
-  background-repeat: no-repeat !important;
-  background-position: center center !important;
-  background-size: 75vw auto !important;
-  opacity: 0.28 !important;
-  pointer-events: none;
+footer small {
+  display: block;
+  color: var(--muted);
+  letter-spacing: 0;
+  margin-top: 5px;
 }
 
-body::after {
-  display: none !important;
+@media(max-width:560px) {
+  .tag { font-size: 10px; }
+  .hero { padding: 55px 5px 48px; }
+  .choices { grid-template-columns: 1fr; }
+  .brand img { width: 58px; height: 58px; }
+  .brand span, .brand span b { font-size: 18px; }
+  .topbar { min-height: 90px; padding: 10px 16px; }
+  .nav button { padding: 10px 16px; }
+  body::before {
+    background-size: 95vw auto;
+    opacity: 0.18;
+  }
 }
