@@ -1,0 +1,36 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#090909">
+<title>LEA PARFUM | اكتشف عطرك</title>
+<link rel="stylesheet" href="/styles.css">
+</head>
+<body>
+<header class="topbar">
+  <a class="brand" href="#"><img src="/assets/lea-logo.jpeg" alt="LEA logo"><span>LEA <b>PARFUM</b></span></a>
+  <span class="tag">عالم من الروائح</span>
+</header>
+<main>
+<section class="hero">
+  <div class="eyebrow">LEA PARFUM · تجربة اكتشاف العطر</div>
+  <h1>العطر الذي يشبهك<br><em>يبدأ من هنا</em></h1>
+  <p>أجب عن أسئلة بسيطة، وسنساعدك في العثور على عطرك المفضل من المنتجات المتوفرة لدينا.</p>
+  <button class="primary" id="startBtn">اكتشف عطرك <span>←</span></button>
+  <div class="ornament"><i></i><span>✦</span><i></i></div>
+</section>
+<section class="quiz hidden" id="quiz">
+  <div class="quiz-head"><span id="stepLabel">السؤال 1 من 6</span><span class="progress"><i id="progress"></i></span></div>
+  <div id="questionArea"></div>
+  <div class="nav"><button class="secondary" id="backBtn">السابق</button><button class="primary" id="nextBtn">التالي</button></div>
+</section>
+<section class="results hidden" id="results">
+  <div class="eyebrow">LEA PARFUM · نتائجك</div>
+  <h2>اقتراحات تناسب ذوقك</h2>
+  <p id="summary"></p><div id="matches"></div>
+  <button class="secondary" id="restartBtn">إعادة الاختبار</button>
+</section>
+</main>
+<footer><span>LEA PARFUM</span><small>اختيار عطرك أصبح أسهل</small></footer>
+<script src="/inventory.js"></script><script src="/app.js"></script>
+</body></html>
