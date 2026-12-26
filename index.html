@@ -1,4 +1,3 @@
-
 <!doctype html>
 <html lang="ar" dir="rtl">
 <head>
@@ -98,7 +97,12 @@ h1 span{color:white}
  min-width:0;flex:1;background:#100e0b;
  border:1px solid #80673b;color:white;padding:12px;border-radius:7px;
 }
-footer{text-align:center;border-top:1px solid #8b704344;padding:25px;color:var(--gold)}
+footer{
+ text-align:center;
+ border-top:1px solid #8b704344;
+ padding:25px 16px;
+ color:var(--gold);
+}
 footer small{display:block;color:#9b8b71}
 .social-buttons{
  display:flex;justify-content:center;align-items:center;
@@ -113,8 +117,6 @@ footer small{display:block;color:#9b8b71}
 }
 .social-btn:hover{background:linear-gradient(120deg,#a98545,#eddbac);color:#100e0b;transform:translateY(-2px)}
 .social-btn i{font-size:19px}
-
-/* ORDER BUTTON */
 .order-btn{
  display:block;width:100%;margin-top:15px;
  padding:12px;border:1px solid var(--gold);
@@ -124,8 +126,6 @@ footer small{display:block;color:#9b8b71}
 }
 .order-btn:hover{filter:brightness(1.12)}
 .whatsapp-note{text-align:center;color:#b8a783;font-size:12px;margin-top:12px}
-
-/* ORDER WINDOW */
 .order-overlay{
  position:fixed;inset:0;z-index:1000;
  background:#000d;display:flex;
@@ -166,9 +166,7 @@ footer small{display:block;color:#9b8b71}
  border:1px solid #80673b;border-radius:8px;
  outline:none;font-size:14px;
 }
-.order-modal input:focus,.order-modal textarea:focus{
- border-color:var(--gold);
-}
+.order-modal input:focus,.order-modal textarea:focus{border-color:var(--gold)}
 .order-modal textarea{resize:vertical;min-height:75px}
 .send-order{
  width:100%;margin-top:20px;padding:14px;
@@ -178,6 +176,25 @@ footer small{display:block;color:#9b8b71}
 .send-order i{margin-left:7px}
 .order-disclaimer{font-size:11px;color:#a99a7c;text-align:center;line-height:2}
 
+/* FOUNDER SIGNATURE */
+.founder{
+ margin:25px auto 0;
+ padding-top:20px;
+ border-top:1px solid #c6a66a44;
+ text-align:center;
+}
+.founder-label{
+ color:#b9a783;
+ font-size:12px;
+}
+.founder-name{
+ font-family:Amiri,serif;
+ font-size:25px;
+ font-weight:bold;
+ color:var(--light);
+ margin-top:5px;
+ text-shadow:0 0 12px #c6a66a33;
+}
 @media(max-width:600px){
  .categories,.options,.grid{grid-template-columns:1fr}
  .hero{padding-top:35px}
@@ -264,7 +281,6 @@ footer small{display:block;color:#9b8b71}
 
 </main>
 
-<!-- ORDER FORM -->
 <div id="orderOverlay" class="order-overlay hidden" onclick="overlayClose(event)">
  <div class="order-modal">
   <div class="order-head">
@@ -316,6 +332,7 @@ footer small{display:block;color:#9b8b71}
 <footer>
  LEA PARFUM
  <small>اختيار عطرك يبدأ من هنا</small>
+
  <div class="social-buttons">
   <a class="social-btn" href="https://www.instagram.com/lea_perfumes_sy/" target="_blank" rel="noopener noreferrer">
    <i class="fa-brands fa-instagram"></i> Instagram
@@ -323,6 +340,11 @@ footer small{display:block;color:#9b8b71}
   <a class="social-btn" href="https://www.facebook.com/share/1FTLvEhKWx/?mibextid=wwXIfr" target="_blank" rel="noopener noreferrer">
    <i class="fa-brands fa-facebook"></i> Facebook
   </a>
+ </div>
+
+ <div class="founder">
+  <div class="founder-label">مؤسس الموقع</div>
+  <div class="founder-name">أحمد سعد الدين</div>
  </div>
 </footer>
 
@@ -555,7 +577,6 @@ function renderCatalog(){
  `).join("")||"<p>لا توجد نتائج.</p>";
 }
 
-/* OPEN ORDER FORM */
 function openOrderByName(index){
  const p=all[index];
  if(!p)return;
@@ -577,7 +598,6 @@ function overlayClose(event){
  if(event.target===$("orderOverlay"))closeOrder();
 }
 
-/* SEND ORDER TO WHATSAPP */
 $("orderForm").addEventListener("submit",function(event){
  event.preventDefault();
  if(!selectedProduct)return;
@@ -616,6 +636,3 @@ showCategories();
 
 </body>
 </html>
-
-
-
