@@ -124,3 +124,26 @@ footer {
   position: relative;
   z-index: 1;
 }
+body {
+  background: #050505 !important;
+  position: relative;
+  isolation: isolate;
+}
+
+body::before {
+  content: "";
+  display: block !important;
+  position: fixed !important;
+  inset: 0 !important;
+  z-index: -1 !important;
+  background-image: url('/lea-parfume-logo-original-crop.png') !important;
+  background-repeat: no-repeat !important;
+  background-position: center center !important;
+  background-size: 75vw auto !important;
+  opacity: 0.28 !important;
+  pointer-events: none;
+}
+
+body::after {
+  display: none !important;
+}
