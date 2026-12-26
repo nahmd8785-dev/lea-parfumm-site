@@ -1,4 +1,3 @@
-
 <!doctype html>
 <html lang="ar" dir="rtl">
 <head>
@@ -8,82 +7,121 @@
 <title>LEA PARFUM | اكتشف عطرك</title>
 <style>
 @import url('https://fonts.googleapis.com/css2?family=Amiri:wght@400;700&family=Cairo:wght@400;500;600;700;800&display=swap');
-:root{--gold:#c6a66a;--gold2:#ead6a5;--bg:#080808;--panel:#15130f;--muted:#c5b9a5}
+:root{--gold:#c6a66a;--gold2:#ead6a5;--bg:#080808;--panel:#17140f;--muted:#c5b9a5}
 *{box-sizing:border-box}
-body{margin:0;background:radial-gradient(ellipse at 50% 0%,#302515 0%,#080808 55%);color:#fff;font-family:Cairo,sans-serif;min-height:100vh}
+body{margin:0;background:radial-gradient(ellipse at 50% 0%,#302515 0%,#080808 58%);color:#fff;font-family:Cairo,sans-serif;min-height:100vh}
 button{font-family:inherit;cursor:pointer}
-.topbar{height:76px;padding:12px 6%;display:flex;justify-content:space-between;align-items:center;border-bottom:1px solid #8b704344}
+.topbar{min-height:76px;padding:12px 5%;display:flex;justify-content:space-between;align-items:center;border-bottom:1px solid #8b704344;gap:10px}
 .brand{display:flex;align-items:center;gap:10px;color:var(--gold2);text-decoration:none;font-size:21px;letter-spacing:2px}
-.brand img{width:43px;height:43px;object-fit:contain}
+.brand img{width:45px;height:45px;object-fit:contain}
 .brand b{color:var(--gold)}
-.tag,.eyebrow{color:var(--gold);font-size:12px;letter-spacing:2px}
-main{max-width:900px;margin:auto;padding:35px 18px 65px}
-.hero{text-align:center;padding:55px 15px 40px}
-h1{font-family:Amiri,serif;font-size:clamp(42px,8vw,75px);line-height:1.35;margin:20px 0;color:var(--gold2)}
+.tag,.eyebrow{color:var(--gold);font-size:12px;letter-spacing:1px}
+main{max-width:1050px;margin:auto;padding:25px 16px 60px}
+.hero{text-align:center;padding:48px 12px 30px}
+h1{font-family:Amiri,serif;font-size:clamp(42px,8vw,75px);line-height:1.3;margin:18px 0;color:var(--gold2)}
 h1 em{font-style:normal;color:white}
-.hero p{color:var(--muted);max-width:550px;margin:15px auto 30px;line-height:2}
-.primary,.secondary{padding:13px 28px;border-radius:7px;font-weight:700;border:1px solid var(--gold)}
+.hero p{color:var(--muted);max-width:600px;margin:15px auto 25px;line-height:2}
+.primary,.secondary{padding:12px 25px;border-radius:7px;font-weight:700;border:1px solid var(--gold)}
 .primary{background:linear-gradient(120deg,#a98545,#eddbac);color:#15110a}
 .secondary{background:transparent;color:var(--gold2)}
-.ornament{display:flex;align-items:center;justify-content:center;gap:15px;color:var(--gold);margin:45px auto}
-.ornament i{width:75px;height:1px;background:#a98545}
 .hidden{display:none!important}
-.quiz,.results{background:linear-gradient(145deg,#191610,#0d0c0a);border:1px solid #b3915144;border-radius:15px;padding:25px;margin-top:20px}
-.quiz-head{display:flex;align-items:center;justify-content:space-between;color:var(--gold2);font-size:13px;margin-bottom:25px}
+.ornament{display:flex;align-items:center;justify-content:center;gap:15px;color:var(--gold);margin:35px auto}
+.ornament i{width:75px;height:1px;background:#a98545}
+.section-title{text-align:center;color:var(--gold2);font-family:Amiri,serif;font-size:34px;margin:25px 0 8px}
+.intro{text-align:center;color:var(--muted);line-height:2;margin:0 auto 22px}
+.categories{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;margin:25px 0}
+.category{background:linear-gradient(145deg,#211b11,#100e0b);border:1px solid #94764277;border-radius:12px;padding:20px 8px;color:var(--gold2);font-size:17px;font-weight:700}
+.category span{display:block;font-size:27px;margin-bottom:7px}
+.category.vip{border-color:#d4b46e;background:linear-gradient(145deg,#382a14,#120e08)}
+.quiz,.results,.catalog{background:linear-gradient(145deg,#191610,#0d0c0a);border:1px solid #b3915144;border-radius:15px;padding:23px;margin-top:20px}
+.quiz-head{display:flex;align-items:center;justify-content:space-between;color:var(--gold2);font-size:13px;margin-bottom:25px;gap:12px}
 .progress{width:45%;height:5px;background:#333;border-radius:10px;overflow:hidden}
 .progress i{display:block;width:0;height:100%;background:var(--gold);transition:.3s}
-.question-title{font-size:23px;color:var(--gold2);margin-bottom:22px}
-.options{display:grid;grid-template-columns:repeat(2,1fr);gap:12px}
-.option{background:#211d16;color:white;border:1px solid #51432d;padding:17px 10px;border-radius:9px;font-size:15px}
+.question-title{font-size:22px;color:var(--gold2);margin-bottom:20px}
+.options{display:grid;grid-template-columns:repeat(2,1fr);gap:10px}
+.option{background:#211d16;color:white;border:1px solid #51432d;padding:15px 10px;border-radius:9px;font-size:15px}
 .option.selected{border-color:var(--gold);background:#594426}
-.nav{display:flex;justify-content:space-between;gap:12px;margin-top:25px}
+.nav{display:flex;gap:12px;margin-top:25px}
 .nav button{flex:1}
 #summary{color:var(--muted);line-height:2}
-.match{background:#201b13;border:1px solid #80673b66;border-radius:12px;padding:20px;margin:17px 0}
-.match h3{font-family:Amiri,serif;font-size:27px;color:var(--gold2);margin:0}
+.tools{display:flex;flex-wrap:wrap;gap:9px;margin:15px 0}
+.tools input,.tools select{background:#100e0b;border:1px solid #80673b;color:#fff;padding:12px;border-radius:7px;font-family:inherit;min-width:150px;flex:1}
+.grid{display:grid;grid-template-columns:repeat(2,1fr);gap:13px}
+.match{background:#201b13;border:1px solid #80673b66;border-radius:12px;padding:17px}
+.match h3{font-family:Amiri,serif;font-size:25px;color:var(--gold2);margin:0}
+.match .english{font-size:12px;color:#b9a783;direction:ltr;text-align:right}
 .match p{color:#d4c8b5;line-height:2;font-size:14px}
 .tags{display:flex;flex-wrap:wrap;gap:7px}
-.pill{font-size:11px;padding:5px 11px;border:1px solid #947642;border-radius:30px;color:var(--gold2)}
-.notes{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin:15px 0}
-.note{background:#0d0c0a;padding:12px;border-radius:7px;font-size:12px;line-height:1.8}
-.note b{display:block;color:var(--gold);margin-bottom:5px}
-.quality{display:flex;gap:7px;flex-wrap:wrap;margin-top:15px}
-.quality button{background:#16130e;color:var(--gold2);border:1px solid #947642;border-radius:6px;padding:8px 13px}
-.quality button.selected{background:#b18a4e;color:#111}
+.pill{font-size:11px;padding:5px 10px;border:1px solid #947642;border-radius:30px;color:var(--gold2)}
+.details{margin-top:12px;color:var(--gold2);background:transparent;border:1px solid #947642;border-radius:6px;padding:8px 13px}
+.details-box{margin-top:12px;padding:12px;background:#0e0c09;border-radius:8px;color:#d4c8b5;line-height:2;font-size:13px}
 footer{text-align:center;border-top:1px solid #8b704344;padding:25px;color:var(--gold)}
 footer small{display:block;color:#9b8b71;margin-top:5px}
-@media(max-width:550px){.options{grid-template-columns:1fr}.notes{grid-template-columns:1fr}.hero{padding-top:35px}.quiz,.results{padding:17px}}
+@media(max-width:650px){.categories{grid-template-columns:repeat(2,1fr)}.grid{grid-template-columns:1fr}.options{grid-template-columns:1fr}.hero{padding-top:30px}.quiz,.results,.catalog{padding:15px}.topbar{padding:10px 4%}.brand{font-size:17px}}
 </style>
 </head>
 <body>
 <header class="topbar">
 <a class="brand" href="#"><img src="/lea-parfume-logo-original-crop.png" alt="LEA"><span>LEA <b>PARFUM</b></span></a>
-<span class="tag">عالم من الروائح</span>
+<span class="tag">عالم من الروائح الفاخرة</span>
 </header>
+
 <main>
 <section class="hero" id="hero">
 <div class="eyebrow">LEA PARFUM · تجربة اكتشاف العطر</div>
 <h1>العطر الذي يشبهك<br><em>يبدأ من هنا</em></h1>
-<p>أجب عن بعض الأسئلة واكتشف العطر الرجالي الأقرب إلى شخصيتك وذوقك.</p>
-<button class="primary" id="startBtn">اكتشف عطرك ←</button>
+<p>اكتشف عالم العطور واختر الرائحة التي تعبّر عن شخصيتك. عطور رجالية ونسائية وعطور للجنسين ومجموعة ليا الحصرية.</p>
+<button class="primary" onclick="showCategories()">اكتشف مجموعتنا ←</button>
 <div class="ornament"><i></i>✦<i></i></div>
 </section>
+
+<section id="home" class="hidden">
+<h2 class="section-title">اختر مجموعة العطور</h2>
+<p class="intro">ابدأ باختيار المجموعة التي ترغب في اكتشافها</p>
+<div class="categories">
+<button class="category" onclick="openCatalog('رجالي')"><span>♛</span>عطور رجالية</button>
+<button class="category" onclick="openCatalog('نسائي')"><span>✿</span>عطور نسائية</button>
+<button class="category" onclick="openCatalog('للجنسين')"><span>✧</span>عطور للجنسين</button>
+<button class="category vip" onclick="openCatalog('VIP')"><span>♕</span>مجموعة ليا VIP</button>
+</div>
+<div style="text-align:center;margin:25px">
+<button class="primary" onclick="startQuiz()">اختبار اكتشاف عطرك</button>
+</div>
+</section>
+
+<section id="catalog" class="catalog hidden">
+<div class="eyebrow">LEA PARFUM · COLLECTION</div>
+<h2 class="section-title" id="catalogTitle"></h2>
+<p class="intro" id="catalogIntro"></p>
+<div class="tools">
+<input id="search" placeholder="ابحث عن عطر..." oninput="renderCatalog()">
+<select id="seasonFilter" onchange="renderCatalog()">
+<option value="">كل المواسم</option><option>ربيعي</option><option>صيفي</option><option>خريفي</option><option>شتائي</option>
+</select>
+</div>
+<div class="grid" id="catalogItems"></div>
+<div style="text-align:center;margin-top:25px"><button class="secondary" onclick="showCategories()">العودة إلى المجموعات</button></div>
+</section>
+
 <section class="quiz hidden" id="quiz">
 <div class="quiz-head"><span id="stepLabel"></span><span class="progress"><i id="progress"></i></span></div>
 <div id="questionArea"></div>
 <div class="nav"><button class="secondary" id="backBtn">السابق</button><button class="primary" id="nextBtn">التالي</button></div>
 </section>
+
 <section class="results hidden" id="results">
 <div class="eyebrow">LEA PARFUM · نتائجك</div>
-<h2>اقتراحات تناسب ذوقك</h2>
+<h2 class="section-title">اقتراحات تناسب ذوقك</h2>
 <p id="summary"></p>
-<div id="matches"></div>
-<button class="secondary" id="restartBtn">إعادة الاختبار</button>
+<div class="grid" id="matches"></div>
+<div style="text-align:center;margin-top:25px"><button class="secondary" onclick="showCategories()">العودة إلى المجموعات</button></div>
 </section>
 </main>
+
 <footer>LEA PARFUM<small>اختيار عطرك أصبح أسهل</small></footer>
+
 <script>
-const perfumes=[
+const male=[
 ["بلو شانيل","Blue de Chanel","منعش وحمضي مع قلب عطري دافئ وقاعدة خشبية أنيقة.","حمضيات، نعناع","زنجبيل، ياسمين","خشب الصندل، بخور، أرز","صيفي ربيعي خريفي","منعش خشبي"],
 ["سوفاج","Sauvage","عطر قوي ومنعش يجمع بين التوابل والحمضيات والأخشاب.","برغموت، فلفل","لافندر، فلفل سيشوان","أمبروكسان، أرز","صيفي خريفي شتوي","منعش توابلي"],
 ["انفيكتوس","Invictus","رائحة حيوية وجريئة بطابع مائي وخشبي جذاب.","جريب فروت، ملاحظات بحرية","ياسمين، ورق الغار","خشب الغاياك، عنبر","صيفي ربيعي","بحري منعش"],
@@ -108,54 +146,127 @@ const perfumes=[
 ["كول وتر","Cool Water","انتعاش بحري وأعشاب عطرية مع قاعدة مسكية وخشبية.","بحر، نعناع، لافندر","إبرة الراعي، ياسمين","مسك، تبغ، عنبر","ربيعي صيفي","بحري عشبي"],
 ["كريد سلفر","Creed Silver","عطر منعش وأنيق يجمع الحمضيات والفواكه مع المسك والأخشاب.","ليمون، برغموت","شاي أخضر، فواكه","مسك، خشب الأرز","صيفي ربيعي","حمضي نظيف"],
 ["ونتد","Wanted","عطر حيوي يجمع الزنجبيل والهيل مع الأخشاب والعنبر.","ليمون، زنجبيل","هيل، توابل","خشب العنبر، نجيل الهند","شتوي خريفي","توابلي خشبي"],
-["With You","Emporio Armani Stronger With You","عطر رجالي دافئ يجمع التوابل مع الفانيليا والعنبر.","هيل، فلفل وردي","لافندر، مريمية","فانيليا، كستناء، أخشاب","شتوي خريفي","حلو توابلي"]
-];
-const questions=[
-{title:"ما نوع الروائح التي تفضلها؟",opts:["منعشة وحمضية","خشبية ودافئة","حلوة وناعمة","توابل وشرقية","بحرية ونظيفة"]},
-{title:"متى تفضل استخدام العطر؟",opts:["في الصيف","في الشتاء","في الربيع","في الخريف","في جميع الفصول"]},
-{title:"ما قوة العطر التي تناسبك؟",opts:["خفيف وهادئ","متوسط ومتوازن","قوي وثابت"]},
-{title:"ما الشخصية التي تفضلها في عطرك؟",opts:["أنيق وكلاسيكي","عصري وجريء","فاخر ومميز","هادئ ونظيف"]},
-{title:"متى تستخدم عطرك غالباً؟",opts:["كل يوم","العمل والمناسبات","السهرات","كل الأوقات"]},
-{title:"ما مستوى الجودة الذي تريده؟",opts:["اقتصادي","متوسط","VIP"]}
-];
-let step=0,answers=[];
+["سترونغر ويذ يو","Stronger With You","عطر رجالي دافئ يجمع التوابل مع الفانيليا والعنبر.","هيل، فلفل وردي","لافندر، مريمية","فانيليا، كستناء، أخشاب","شتوي خريفي","حلو توابلي"]
+].map(x=>product(x,"رجالي"));
+
+const women=[
+["بربري هير","Burberry Her","عطر غني ومثالي يجمع بين الفواكه الحمضية والتوت المشرق في البداية، يليها نفحات زهرية ناعمة، لينتهي بإحساس دافئ وعميق من المسك والأخشاب والعنبر.","ربيعي صيفي","فاكهي زهري"],
+["اولمبيا","Olympéa","عطر نسائي يبدأ بفتنة حمضيات وزهور مائية منعشة، يتعمق إلى قلب دافئ حيث تلعب الفانيليا الناعمة مع نفحة ملحية ساحرة، قبل أن يستقر على قاعدة خشبية عنبرية ناعمة وكريمية.","شتائي خريفي","حلو عنبري"],
+["ماي وي","My Way","عطر زهري نسائي أنيق يفتتح بانتعاشة حمضية مشرقة، لينتقل إلى قلب دافئ وجذاب بلمسة حيوية، ويستقر على قاعدة ناعمة ودائمة تمزج بين الدفء والحلاوة مع عمق خشبي ناعم.","ربيعي خريفي","زهري ناعم"],
+["بلاك ابيوم","Black Opium","عطر نسائي زهري جريء يبدأ بلمعة فاكهية، ثم ينكشف في القلب عن سحرٍ مرٍّ من قهوة وياسمين، ليستقر على قاعدة دافئة من الفانيليا وخشب الكشمير الناعم.","شتائي خريفي","قهوة حلو"],
+["لاف از هيفنلي","Love Is Heavenly","عطر مبهج يبدأ بفتحة فاكهية مُفعمة بالحيوية، ليتطور نحو قلب زهري ناعم وأنثوي، وينتهي بقاعدة دافئة وغنية من الأخشاب الثمينة والمسك.","ربيعي صيفي","فاكهي زهري"],
+["بيكوز اتس يو","Because It's You","عبق منعش وثمين يبدأ بتوهج فاكهي حمضي، يتدفق إلى قلب رومانسي زهري، ويستقر في حضن دافئ حلو من الفانيليا والمسك والعنبر.","شتائي خريفي","حلو فاكهي"],
+["جود غيرل","Good Girl","عطر غني ومغري ينسج قصة حسية تبدأ بنشوة القهوة واللوز الحلو، وتمر بزهو الأزهار الفاخرة، لتهبط إلى دفء الكاكاو والتونكا والتوابل في قاعدة خشبية عنبرية آسرة.","شتائي خريفي","قهوة دافئ"],
+["سي","Sì","عطر نسائي فخم ومغناطيسي، يفتح بلمعة فواكه الكشمش الأسود ليتفتح على قلبيات زهرية ناعمة وينتهي باحتضان دافئ من الفانيليا والخشب.","شتائي خريفي","فاكهي زهري"],
+["بي شوغر","Be Sugar","عطر حلو وغني وغامض يجسد سحر الحكايات الخيالية برائحة كراميلية توتية ساحرة على قاعدة خشبية مسكية دافئة.","شتائي خريفي","حلو كراميل"],
+["لافي بيل","La Vie Est Belle","عطر نسائي جذاب يبدأ بانتعاشة فواكهية لاذعة، لينتقل إلى قلب ناعم ومنعش بأزهار أنيقة، ويستقر على قاعدة دافئة وحلوة تمنح شعوراً بالراحة والغموض.","شتائي خريفي","حلو زهري"],
+["براديسو","Paradiso","عطر نابض بالحياة يجمع بين إشراقة الحمضيات الزاهية وأناقة الياسمين الساحرة على قاعدة خشبية خضراء صلبة.","ربيعي صيفي","حمضي زهري"],
+["جادور","J'adore","عطر نسائي فني وجذاب، يبدأ بانتعاشة فواكه حمضية وزهرية ناعمة، ليتطور إلى باقة زهور غنية ومفعمة بالأنوثة، وينتهي بخصائص دافئة وحلوة من المسك والفانيليا مع لمسات خشبية ناعمة.","ربيعي صيفي خريفي","زهري فاكهي"],
+["ايسكادا","Escada","عطر نسائي فاخر ينساب من براءة فاكهية نضرة إلى قلب زهري رقيق وينتهي في أحضان دافئة من خشب الفاكهة والمسك، كقصة حب تتحول من لقاء عابر إلى علاقة عميقة.","ربيعي صيفي","فاكهي زهري"],
+["برادا","Prada","عطر نسائي فاخر وجذاب ينطلق بنضارة فواكه الحمضيات ليتفتح في القلب بأناقة الأزهار البيضاء، ويستقر على قاعدة دافئة وحسية من الفانيليا والعنبر.","شتائي خريفي","زهري عنبري"],
+["كوكو","Coco","عطر نسائي فاخر ينطلق بانتعاشة حمضيات مشرقة، ليتطور إلى إغراء زهري فواكهي ناعم، ويستقر في أحضان دافئة من الفانيليا والمسك والطحالب الخشبية.","ربيعي صيفي شتائي خريفي","زهري دافئ"],
+["لان وي تريزور","La Nuit Trésor","عطر نسائي فخم ورائع، يبدأ بانتعاشة فواكه حمضية ثم ينساب إلى قلب زهري فاكهي غامض قبل أن يستقر في قاعدة دافئة وحلوية وغامضة تجمع بين الحليب والكراميل مع ظلال من القهوة والخشب والبخور.","ربيعي صيفي","حلو كراميل"],
+["شانس","Chance","عطر نسائي غامر وأنثوي، ينساب من شرقية توابلية حارة إلى قلب زهري كريمي، ثم يستقر في أحضان قاعدة دافئة وجاذبة من المسك والباتشولي الحلو.","ربيعي صيفي شتائي خريفي","زهري توابلي"],
+["مس ديور","Miss Dior","عطر نسائي جذاب يمزج بين نضارة الحمضيات ونعومة الأزهار الفاتنة، لتنتهي بلمسة أنثوية ناعمة من المسك الأبيض.","ربيعي صيفي","حمضي زهري"],
+["توم فورد","Tom Ford","عطر ثري وغامض يجمع بين الأنوثة المزهرة، الفخامة التوابلية، وعمق الكاكاو والبخور في تجربة حسية لا تُنسى.","شتائي خريفي","كاكاو توابلي"],
+["روبيرتو كافالي","Roberto Cavalli","عطر نسائي فاخر ينسج قصة جاذبية غامضة، تبدأ بشرارة توابلية من الفلفل الوردي، لتتفتح في قلب ناعم من زهرة البرتقال والياسمين، وتستقر في أحضان دافئة من الفانيليا والبنزوين وفول التونكا.","شتائي خريفي","زهري دافئ"],
+["ايلي صعب","Elie Saab","عطر نسائي فاخر ينطلق بانتعاشة حمضية مثيرة من زهر البرتقال، ليتفتح في القلب بأنوثة زهرية عسلية دافئة، ويستقر على قاعدة خشبية أرضية أنيقة من الباتشولي وخشب الأرز.","ربيعي خريفي","زهري عسلي"]
+].map(x=>product(x,"نسائي"));
+
+const unisex=[
+["ايربا بورا","Erba Pura","عطر للجنسين ينتقل من انفجار الحمضيات المنعش إلى قلب فاكهي دافئ، ويستقر في أحضان قاعدة كريمية حالمة من المسك والعنبر والفانيليا.","ربيعي صيفي","فاكهي منعش"],
+["بكرات روج","Baccarat Rouge","عطر للجنسين قوي ومسكر، يجمع بين دفء التوابل الفاخرة وعمق الخشب والمسك في رحلة عطرية لا تنسى.","شتائي خريفي","خشبي دافئ"],
+["سترونج مي","Strong Me","عطر للجنسين غامق وجذاب، يبدأ بفخامة خمر البرقوق، ثم ينبض في قلبه بنوتات معدنية وزهرية غير متوقعة، ليهبط على قاعدة دافئة من الفانيليا وخشب العنبر الفاخر.","شتائي خريفي","حلو عنبري"],
+["مضاوي","Madawi","عطر للجنسين يفتتح بلمحة فواكه نضرة، ويستقر على قاعدة دافئة تدمج المسك الناعم مع عفوية الورد البري وغموض الباتشولي.","شتائي خريفي","فاكهي زهري"],
+["جولدن دست","Golden Dust","عطر حالم يجمع بين نضارة الحمضيات ورقة الورد، لينتقل إلى دفء العسل والمسك، وينتهي في أحضان الفانيليا والعنبر الدافئة مع لمسة زهرية خفيفة.","شتائي خريفي","عسلي دافئ"],
+["سلطان","Sultan","عطر آسر يتفتح بلمسة حمضيات منعشة، ثم يزهر بقلب ناعم من الأوركيد والورود، ويستقر على قاعدة دافئة وثابتة من المسك والعنبر والصندل.","شتائي","زهري خشبي"]
+].map(x=>product(x,"للجنسين"));
+
+const vip=[
+["ليا ميرا","Lea Mira","عطر ساحر يبدأ بانفجار فاكهي نابض بالحياة، يتوسطه نقاء زنبق الوادي، ويستقر على قاعدة دافئة من الفانيليا والخشب والمسك لتجربة حسية متعددة الأبعاد.","ربيعي صيفي","فاكهي زهري"],
+["ليا كاربونادا","Lea Carbonada","عطر غني بالتوابل الشرقية والمسك، مع قاعدة مخملية دافئة من الفانيليا والأخشاب.","شتائي خريفي","شرقي دافئ"],
+["ليا جرافيتي","Lea Gravity","عطر يجمع بين الياسمين والزعفران والعنبر والأخشاب في تركيبة فاخرة.","شتائي خريفي","زهري عنبري"],
+["ليا روبي","Lea Ruby","عطر للجنسين بطابع فاكهي زهري، يمتزج فيه المسك والأخشاب في تناغم أنيق.","ربيعي صيفي","فاكهي زهري"],
+["ليا لامارا","Lea Lamara","عطر يجمع بين الورد والزهور والعنبر والمسك في تجربة أنثوية دافئة.","شتائي خريفي ربيعي","زهري"],
+["ليا ايفيرا","Lea Evera","افتتاحية حمضية وتوابلية، يتبعها قلب خشبي عنبري دافئ، مع قاعدة من الجلد والمسك.","شتائي خريفي","جلدي خشبي"],
+["ليا اسيسنس","Lea Essence","عطر رجالي يبدأ بالحمضيات والأعشاب، ويتطور إلى قلب دافئ وحلو، ثم يستقر على قاعدة ترابية أنيقة.","شتائي خريفي","عشبي دافئ"],
+["ليا ايليغنس","Lea Elegance","عطر رجالي يجمع بين الحمضيات المشرقة والتوابل الحارة والأخشاب المدخنة.","شتائي خريفي","حمضي خشبي"],
+["ليا مونتارا","Lea Montara","عطر يجمع بين الورد الدمشقي والياسمين والمسك الأبيض والعنبر.","شتائي خريفي","زهري مسكي"],
+["ليا عود","Lea Oud","عطر للجنسين بطابع العود والتوابل الدافئة وشخصية شرقية غامضة.","شتائي خريفي","عود شرقي"],
+["ليا عود انتنس","Lea Oud Intense","عطر غني بالعود والزهور مع لمسة ناعمة ودافئة من الفانيليا.","شتائي خريفي","عود دافئ"],
+["ليا ماجيستك","Lea Majestic","عطر رجالي مائي خشبي، يجمع الحمضيات والنفحات البحرية والعشبية مع المسك والأخشاب.","شتائي خريفي","مائي خشبي"],
+["ليا تورنادو","Lea Tornado","عطر غني بالتوابل الشرقية، مع قلب حار وقاعدة من خشب التبغ والفانيليا.","شتائي خريفي","شرقي توابلي"],
+["ليا اموريا","Lea Amoria","عطر شرقي غني بالتوابل، مع قلب دافئ وقاعدة من خشب التبغ والفانيليا.","شتائي خريفي","شرقي دافئ"],
+["ليا زمرد","Lea Zomorod","عطر شرقي غني بالتوابل، مع قلب دافئ وقاعدة من خشب التبغ والفانيليا.","شتائي خريفي","شرقي دافئ"],
+["ليا ستورم","Lea Storm","عطر شرقي غني بالتوابل، مع قلب دافئ وقاعدة من خشب التبغ والفانيليا.","شتائي خريفي","شرقي دافئ"],
+["ليا رويال بلوم","Lea Royal Bloom","عطر شرقي غني بالتوابل، مع قلب دافئ وقاعدة من خشب التبغ والفانيليا.","شتائي خريفي","شرقي دافئ"],
+["ليا الينا","Lea Elena","عطر شرقي غني بالتوابل، مع قلب دافئ وقاعدة من خشب التبغ والفانيليا.","شتائي خريفي","شرقي دافئ"],
+["ليا كريستال","Lea Crystal","عطر شرقي غني بالتوابل، مع قلب دافئ وقاعدة من خشب التبغ والفانيليا.","شتائي خريفي","شرقي دافئ"],
+["ليا فيروز","Lea Fairouz","عطر شرقي غني بالتوابل، مع قلب دافئ وقاعدة من خشب التبغ والفانيليا.","شتائي خريفي","شرقي دافئ"],
+["ليا حنين","Lea Hanin","عطر شرقي غني بالتوابل، مع قلب دافئ وقاعدة من خشب التبغ والفانيليا.","شتائي خريفي","شرقي دافئ"],
+["ليا ليرة","Lea Lira","عطر شرقي غني بالتوابل، مع قلب دافئ وقاعدة من خشب التبغ والفانيليا.","شتائي خريفي","شرقي دافئ"],
+["ليا تشامب","Lea Champ","عطر شرقي غني بالتوابل، مع قلب دافئ وقاعدة من خشب التبغ والفانيليا.","شتائي خريفي","شرقي دافئ"]
+].map(x=>product(x,"VIP"));
+
+function product(x,cat){return {name:x[0],english:x[1],desc:x[2],season:x[3],type:x[4],category:cat}}
+const all=[...male,...women,...unisex,...vip];
+let currentCategory="رجالي",step=0,answers=[];
 const $=id=>document.getElementById(id);
+function hideAll(){["hero","home","catalog","quiz","results"].forEach(id=>$(id).classList.add("hidden"))}
+function showCategories(){hideAll();$("home").classList.remove("hidden")}
+function openCatalog(cat){currentCategory=cat;hideAll();$("catalog").classList.remove("hidden");$("catalogTitle").textContent=cat==="VIP"?"مجموعة ليا الحصرية VIP":cat==="رجالي"?"العطور الرجالية":cat==="نسائي"?"العطور النسائية":"العطور للجنسين";$("catalogIntro").textContent=cat==="VIP"?"اكتشف مجموعة ليا الخاصة بعطورها الحصرية":"اكتشف العطر الذي يناسب ذوقك وشخصيتك";$("search").value="";$("seasonFilter").value="";renderCatalog()}
+function currentProducts(){return all.filter(p=>p.category===currentCategory)}
+function renderCatalog(){
+let q=$("search").value.trim().toLowerCase(),season=$("seasonFilter").value;
+let list=currentProducts().filter(p=>(!q||(p.name+" "+p.english+" "+p.desc).toLowerCase().includes(q))&&(!season||p.season.includes(season)));
+$("catalogItems").innerHTML=list.map((p,i)=>card(p,i)).join("")||"<p>لا توجد عطور مطابقة لبحثك.</p>";
+}
+function card(p,i){return `<article class="match"><h3>${p.name}</h3><div class="english">${p.english}</div><p>${p.desc}</p><div class="tags"><span class="pill">${p.category==="VIP"?"مجموعة ليا الحصرية":p.category==="للجنسين"?"للجنسين":p.category}</span>${p.season.split(" ").map(s=>`<span class="pill">${s}</span>`).join("")}<span class="pill">${p.type}</span></div><button class="details" onclick="toggleDetails(this)">عرض التفاصيل</button><div class="details-box hidden"> <b>وصف العطر:</b><br>${p.desc}<br><b>طابع العطر:</b> ${p.type}<br><b>المواسم المناسبة:</b> ${p.season.split(" ").join(" · ")} </div></article>`}
+function toggleDetails(b){b.nextElementSibling.classList.toggle("hidden");b.textContent=b.nextElementSibling.classList.contains("hidden")?"عرض التفاصيل":"إخفاء التفاصيل"}
+
+const questions=[
+{title:"أي مجموعة ترغب في اكتشافها؟",opts:["رجالي","نسائي","للجنسين","مجموعة ليا VIP"]},
+{title:"ما نوع الروائح التي تفضلها؟",opts:["منعشة وحمضية","خشبية ودافئة","حلوة وناعمة","توابل وشرقية","بحرية ونظيفة","زهري وفاكهي"]},
+{title:"في أي فصل ستستخدم العطر؟",opts:["صيفي","شتائي","ربيعي","خريفي","جميع الفصول"]},
+{title:"ما الشخصية التي تفضلها في عطرك؟",opts:["أنيق وكلاسيكي","عصري وجريء","فاخر ومميز","هادئ ونظيف"]},
+{title:"متى تستخدم عطرك غالباً؟",opts:["كل يوم","العمل والمناسبات","السهرات","كل الأوقات"]}
+];
+function startQuiz(){hideAll();$("quiz").classList.remove("hidden");step=0;answers=[];showQuestion()}
 function showQuestion(){
-let q=questions[step];
-$("stepLabel").textContent=`السؤال ${step+1} من ${questions.length}`;
-$("progress").style.width=((step+1)/questions.length*100)+"%";
-$("questionArea").innerHTML=`<div class="question-title">${q.title}</div><div class="options">${q.opts.map((o,i)=>`<button class="option ${answers[step]===i?'selected':''}" data-i="${i}">${o}</button>`).join("")}</div>`;
+let q=questions[step];$("stepLabel").textContent=`السؤال ${step+1} من ${questions.length}`;$("progress").style.width=((step+1)/questions.length*100)+"%";
+$("questionArea").innerHTML=`<div class="question-title">${q.title}</div><div class="options">${q.opts.map((o,i)=>`<button class="option ${answers[step]===i?"selected":""}" data-i="${i}">${o==="رجالي"?"عطور رجالية":o==="نسائي"?"عطور نسائية":o==="للجنسين"?"عطور للجنسين":o==="مجموعة ليا VIP"?"مجموعة ليا VIP":o}</button>`).join("")}</div>`;
 document.querySelectorAll(".option").forEach(b=>b.onclick=()=>{answers[step]=+b.dataset.i;showQuestion()});
-$("backBtn").style.visibility=step===0?"hidden":"visible";
-$("nextBtn").textContent=step===questions.length-1?"عرض النتائج":"التالي";
+$("backBtn").style.visibility=step===0?"hidden":"visible";$("nextBtn").textContent=step===questions.length-1?"عرض النتائج":"التالي";
 }
 function score(p){
-let s=0,desc=p[2],season=p[6],type=p[7];
-let preference=answers[0],seasonAnswer=answers[1],strength=answers[2],style=answers[3];
-if(preference===0&&/منعش|حمضي/.test(type))s+=4;
-if(preference===1&&/خشبي|دافئ|جلدي/.test(type))s+=4;
-if(preference===2&&/حلو/.test(type))s+=4;
-if(preference===3&&/توابلي|شرقي/.test(type))s+=4;
-if(preference===4&&/بحري|مائي|نظيف/.test(type))s+=4;
-let seasonNames=["صيفي","شتوي","ربيعي","خريفي"];
-if(seasonAnswer===4||season.includes(seasonNames[seasonAnswer]))s+=3;
-if(strength===0&&/منعش|نظيف|مائي/.test(type))s+=2;
-if(strength===2&&/دافئ|شرقي|توابلي/.test(type))s+=2;
-if(style===0&&/كلاسيكي|خشبي/.test(type))s+=1;
-if(style===1&&/منعش|فاكهي/.test(type))s+=1;
-if(style===2&&/فاخر|شرقي|دافئ/.test(type))s+=1;
+let s=0,type=p.type,season=p.season,cat=["رجالي","نسائي","للجنسين","VIP"][answers[0]];
+if(p.category===cat)s+=10;
+let pref=questions[1].opts[answers[1]];
+if(pref==="منعشة وحمضية"&&/منعش|حمضي/.test(type))s+=4;
+if(pref==="خشبية ودافئة"&&/خشبي|دافئ|جلدي|عود/.test(type))s+=4;
+if(pref==="حلوة وناعمة"&&/حلو|فاكهي|عسلي/.test(type))s+=4;
+if(pref==="توابل وشرقية"&&/توابلي|شرقي|عود/.test(type))s+=4;
+if(pref==="بحرية ونظيفة"&&/بحري|مائي|نظيف/.test(type))s+=4;
+if(pref==="زهري وفاكهي"&&/زهري|فاكهي/.test(type))s+=4;
+let se=questions[2].opts[answers[2]];
+if(se==="جميع الفصول"||season.includes(se))s+=3;
+let style=questions[3].opts[answers[3]];
+if(style==="أنيق وكلاسيكي"&&/خشبي|نظيف/.test(type))s+=2;
+if(style==="عصري وجريء"&&/منعش|فاكهي|توابلي/.test(type))s+=2;
+if(style==="فاخر ومميز"&&/شرقي|دافئ|عود|عنبر/.test(type))s+=2;
+if(style==="هادئ ونظيف"&&/نظيف|منعش|زهري/.test(type))s+=2;
 return s;
 }
 function showResults(){
-$("quiz").classList.add("hidden");$("results").classList.remove("hidden");
-$("summary").textContent=`تم اختيار ${questions[0].opts[answers[0]]} مع مستوى الجودة ${questions[5].opts[answers[5]]}. إليك أقرب العطور إلى ذوقك:`;
-let ranked=perfumes.map(p=>({p,s:score(p)})).sort((a,b)=>b.s-a.s).slice(0,5);
-$("matches").innerHTML=ranked.map(({p},i)=>`<article class="match"><h3>${i+1}. ${p[0]}</h3><p>${p[2]}</p><div class="tags"><span class="pill">رجالي</span><span class="pill">${p[6].split(" ").join(" · ")}</span><span class="pill">${p[7]}</span></div><div class="notes"><div class="note"><b>النفحات الافتتاحية</b>${p[3]}</div><div class="note"><b>قلب العطر</b>${p[4]}</div><div class="note"><b>النفحات الأساسية</b>${p[5]}</div></div><div><b style="color:var(--gold)">اختر مستوى الجودة</b><div class="quality">${["اقتصادي","متوسط","VIP"].map((q,j)=>`<button class="${answers[5]===j?'selected':''}" onclick="this.parentElement.querySelectorAll('button').forEach(x=>x.classList.remove('selected'));this.classList.add('selected')">${q}</button>`).join("")}</div></div></article>`).join("");
+hideAll();$("results").classList.remove("hidden");
+let cat=["رجالي","نسائي","للجنسين","VIP"][answers[0]];
+$("summary").textContent=`المجموعة المختارة: ${cat==="VIP"?"مجموعة ليا الحصرية":cat}. اخترت الروائح ${questions[1].opts[answers[1]]}، والموسم ${questions[2].opts[answers[2]]}. هذه أقرب العطور إلى ذوقك:`;
+let ranked=all.filter(p=>p.category===cat).map(p=>({p,s:score(p)})).sort((a,b)=>b.s-a.s).slice(0,5);
+$("matches").innerHTML=ranked.map(({p},i)=>card(p,i)).join("");
 }
-$("startBtn").onclick=()=>{$("hero").classList.add("hidden");$("quiz").classList.remove("hidden");step=0;answers=[];showQuestion()};
 $("nextBtn").onclick=()=>{if(answers[step]===undefined){alert("يرجى اختيار إجابة للمتابعة");return}if(step<questions.length-1){step++;showQuestion()}else showResults()};
 $("backBtn").onclick=()=>{if(step>0){step--;showQuestion()}};
-$("restartBtn").onclick=()=>{$("results").classList.add("hidden");$("hero").classList.remove("hidden");step=0;answers=[]};
+showCategories();
 </script>
 </body>
 </html>
